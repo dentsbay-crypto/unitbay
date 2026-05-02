@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitbay Machines – Marktplatz für Fertigungsmaschinen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface2: #eef0f4;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent2: #0ea5e9;
+  --accent3: #16a34a;
+  --accent4: #ea580c;
+  --machines: #7c3aed;
+  --machines-light: #f5f3ff;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+  --shadow2: 0 2px 12px rgba(0,0,0,0.08),0 8px 32px rgba(0,0,0,0.06);
+  --nav-bg: rgba(247,248,250,0.95);
+}
+[data-theme="dark"] {
+  --bg: #13161e;
+  --surface: #1c2030;
+  --surface2: #242838;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --accent2: #38bdf8;
+  --accent3: #4ade80;
+  --accent4: #fb923c;
+  --machines: #a78bfa;
+  --machines-light: #2d1f5e;
+  --text: #e8eaf0;
+  --muted: #8892a4;
+  --muted2: #6b7280;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3),0 4px 16px rgba(0,0,0,0.2);
+  --shadow2: 0 2px 12px rgba(0,0,0,0.4),0 8px 32px rgba(0,0,0,0.3);
+  --nav-bg: rgba(19,22,30,0.95);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;font-size:14px;overflow-x:hidden;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;gap:8px;}
+.logo-text{font-size:18px;font-weight:700;letter-spacing:-0.5px;}
+.logo-ub{color:var(--text);}
+.logo-b{color:var(--accent);}
+.logo-badge{background:var(--machines);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:0.5px;text-transform:uppercase;}
+.nav-search{flex:1;max-width:520px;display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:7px 14px;}
+.nav-search input{background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;width:100%;}
+.nav-search input::placeholder{color:var(--muted2);}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.btn{padding:8px 18px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:none;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--muted);}
+.btn-ghost:hover{color:var(--text);border-color:var(--accent);}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-machines{background:var(--machines);color:#fff;}
+.btn-machines:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.theme-toggle{background:var(--surface2);border:1px solid var(--border2);color:var(--muted);padding:6px 12px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;}
+
+/* HERO BANNER */
+.machines-hero{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 40%,#4c1d95 100%);padding:36px 28px;position:relative;overflow:hidden;}
+.machines-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.hero-left h1{font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1.2;margin-bottom:8px;}
+.hero-left p{color:rgba(255,255,255,0.65);font-size:14px;max-width:480px;line-height:1.6;}
+.hero-stats{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat-val{font-size:22px;font-weight:700;color:#fff;font-family:'DM Mono',monospace;}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.5px;text-transform:uppercase;}
+.hero-search{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;width:100%;max-width:520px;backdrop-filter:blur(10px);}
+.hero-search input{background:none;border:none;outline:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;width:100%;}
+.hero-search input::placeholder{color:rgba(255,255,255,0.4);}
+.hero-search-btn{background:var(--machines);color:#fff;border:none;padding:7px 16px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:opacity 0.15s;}
+.hero-search-btn:hover{opacity:0.85;}
+.hero-cats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.hero-cat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.8);font-size:11px;padding:4px 12px;border-radius:20px;cursor:pointer;transition:all 0.15s;}
+.hero-cat:hover,.hero-cat.active{background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.35);}
+
+/* LAYOUT */
+.page-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 56px - 180px);}
+
+/* SIDEBAR */
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:20px;overflow-y:auto;position:sticky;top:56px;height:calc(100vh - 56px);}
+.filter-section{margin-bottom:22px;}
+.filter-title{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.filter-reset{font-size:10px;color:var(--accent);cursor:pointer;letter-spacing:0;text-transform:none;font-weight:400;}
+.filter-reset:hover{text-decoration:underline;}
+.check-list{display:flex;flex-direction:column;gap:6px;}
+.check-item{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0;}
+.check-item input{accent-color:var(--machines);cursor:pointer;}
+.check-label{font-size:12px;color:var(--text);flex:1;}
+.check-count{font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;}
+.filter-sep{height:1px;background:var(--border);margin:16px 0;}
+.price-range{display:flex;gap:8px;}
+.price-input{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:6px 10px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text);width:100%;outline:none;}
+.price-input:focus{border-color:var(--machines);}
+.condition-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.cond-pill{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--muted);transition:all 0.15s;}
+.cond-pill.active{background:var(--machines);color:#fff;border-color:var(--machines);}
+.cond-pill:hover:not(.active){border-color:var(--machines);color:var(--machines);}
+.yr-slider{width:100%;accent-color:var(--machines);cursor:pointer;}
+.yr-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted2);font-family:'DM Mono',monospace;margin-top:4px;}
+
+/* MAIN */
+.main{padding:20px 24px;}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap;}
+.toolbar-left{display:flex;align-items:center;gap:10px;}
+.toolbar-right{display:flex;align-items:center;gap:8px;}
+.result-count{font-size:13px;color:var(--muted);}
+.result-count strong{color:var(--text);}
+.sort-select{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:6px 12px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);outline:none;cursor:pointer;}
+.sort-select:focus{border-color:var(--machines);}
+.view-toggle{display:flex;gap:4px;}
+.vt-btn{background:var(--surface2);border:1px solid var(--border2);padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--muted);transition:all 0.15s;}
+.vt-btn.active{background:var(--machines);border-color:var(--machines);color:#fff;}
+.af-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+.af-tag{background:var(--machines-light);color:var(--machines);border:1px solid rgba(124,58,237,0.2);font-size:11px;padding:3px 10px;border-radius:20px;display:flex;align-items:center;gap:5px;}
+.af-tag span{cursor:pointer;opacity:0.6;}
+.af-tag span:hover{opacity:1;}
+.af-clear{font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline;}
+
+/* MACHINE CARDS GRID */
+.machines-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.machines-grid.list-view{grid-template-columns:1fr;}
+
+/* MACHINE CARD */
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.2s;text-decoration:none;color:var(--text);display:block;cursor:pointer;}
+.mc:hover{box-shadow:var(--shadow2);transform:translateY(-2px);border-color:rgba(124,58,237,0.2);}
+.mc.featured{border-color:var(--machines);box-shadow:0 0 0 1px var(--machines),var(--shadow);}
+.mc-img{height:160px;background:var(--surface2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:48px;}
+.mc-img-bg{position:absolute;inset:0;opacity:0.08;}
+.mc-badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px;}
+.mc-badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;letter-spacing:0.3px;}
+.mc-badge.new{background:#16a34a;color:#fff;}
+.mc-badge.used{background:#6b7280;color:#fff;}
+.mc-badge.refurb{background:#ea580c;color:#fff;}
+.mc-badge.featured{background:var(--machines);color:#fff;}
+.mc-badge.auction{background:#dc2626;color:#fff;animation:pulse 1.5s ease-in-out infinite;}
+.mc-price-corner{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.7);color:#fff;font-size:13px;font-weight:700;font-family:'DM Mono',monospace;padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px);}
+.mc-price-corner.vb{background:rgba(124,58,237,0.85);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.7;}}
+.mc-body{padding:14px;}
+.mc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.mc-name{font-size:14px;font-weight:600;line-height:1.3;flex:1;}
+.mc-fav{background:none;border:none;cursor:pointer;color:var(--muted2);font-size:16px;padding:0;transition:all 0.15s;flex-shrink:0;}
+.mc-fav:hover{color:#ef4444;transform:scale(1.15);}
+.mc-fav.active{color:#ef4444;}
+.mc-meta{font-size:11px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.mc-meta-dot{width:3px;height:3px;background:var(--muted2);border-radius:50%;flex-shrink:0;}
+.mc-specs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px;}
+.mc-spec{background:var(--surface2);border-radius:5px;padding:5px 8px;}
+.mc-spec-label{font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted2);font-weight:600;}
+.mc-spec-val{font-size:12px;font-weight:500;color:var(--text);font-family:'DM Mono',monospace;}
+.mc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.mc-tag{font-size:10px;padding:2px 8px;border-radius:12px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+.mc-tag.proc{background:var(--machines-light);color:var(--machines);border-color:rgba(124,58,237,0.15);}
+.mc-footer{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);}
+.mc-seller{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;flex:1;}
+.mc-seller-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);flex-shrink:0;}
+.mc-seller-dot.unverified{background:var(--muted2);}
+.mc-actions{display:flex;gap:6px;}
+.mc-btn{padding:5px 12px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;border:none;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.mc-btn-primary{background:var(--machines);color:#fff;}
+.mc-btn-primary:hover{opacity:0.85;}
+.mc-btn-ghost{background:var(--surface2);color:var(--muted);border:1px solid var(--border2);}
+.mc-btn-ghost:hover{color:var(--text);border-color:var(--machines);}
+
+/* LIST VIEW CARD */
+.machines-grid.list-view .mc{display:grid;grid-template-columns:160px 1fr;}
+.machines-grid.list-view .mc-img{height:auto;min-height:120px;}
+.machines-grid.list-view .mc-body{display:flex;flex-direction:column;justify-content:space-between;}
+
+/* AUCTION COUNTDOWN */
+.auction-bar{background:linear-gradient(90deg,#7f1d1d,#991b1b);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.auction-label{font-size:10px;font-weight:600;color:rgba(255,200,200,0.9);text-transform:uppercase;letter-spacing:0.8px;}
+.auction-countdown{font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:#fff;}
+.auction-bids{font-size:10px;color:rgba(255,200,200,0.7);}
+
+/* SECTION HEADERS */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.section-title{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.section-title::before{content:'';width:3px;height:14px;background:var(--machines);border-radius:2px;display:inline-block;}
+.section-link{font-size:11px;color:var(--machines);text-decoration:none;}
+.section-link:hover{text-decoration:underline;}
+
+/* HIGHLIGHT STRIP */
+.highlight-strip{background:var(--machines-light);border:1px solid rgba(124,58,237,0.15);border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.hs-icon{font-size:24px;flex-shrink:0;}
+.hs-text strong{font-size:13px;color:var(--text);}
+.hs-text p{font-size:11px;color:var(--muted);margin-top:2px;}
+.hs-action{margin-left:auto;flex-shrink:0;}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px;}
+.stat-cell{padding:14px 18px;text-align:center;border-right:1px solid var(--border);}
+.stat-cell:last-child{border-right:none;}
+.stat-val{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;color:var(--text);}
+.stat-val.green{color:var(--accent3);}
+.stat-val.blue{color:var(--accent);}
+.stat-val.orange{color:var(--accent4);}
+.stat-val.purple{color:var(--machines);}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-top:2px;}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:14px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,0.25);transform:translateY(20px);transition:transform 0.2s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-head{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:16px;font-weight:700;}
+.modal-close{background:var(--surface2);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;color:var(--muted);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.modal-close:hover{background:var(--border2);color:var(--text);}
+.modal-body{padding:20px 24px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);}
+.form-input{background:var(--surface2);border:1px solid var(--border2);border-radius:7px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color 0.15s;}
+.form-input:focus{border-color:var(--machines);}
+.form-select{background:var(--surface2);border:1px solid var(--border2);border-radius:7px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;cursor:pointer;}
+.form-select:focus{border-color:var(--machines);}
+.form-textarea{resize:vertical;min-height:90px;}
+.form-hint{font-size:10px;color:var(--muted2);}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;}
+.upload-zone{border:2px dashed var(--border2);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:all 0.15s;color:var(--muted);}
+.upload-zone:hover{border-color:var(--machines);color:var(--machines);}
+.upload-zone-icon{font-size:28px;margin-bottom:6px;}
+.upload-zone-text{font-size:12px;}
+
+/* SELL BANNER */
+.sell-banner{background:linear-gradient(135deg,#312e81,#4c1d95);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap;}
+.sb-left h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;}
+.sb-left p{font-size:12px;color:rgba(255,255,255,0.6);}
+.sb-perks{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.sb-perk{font-size:11px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:4px;}
+.sb-perk::before{content:'✓';color:#a78bfa;font-weight:700;}
+
+/* TRUST ICONS */
+.trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.trust-pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:11px;color:var(--muted);}
+.trust-pill strong{color:var(--text);}
+.trust-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeInUp 0.35s ease forwards;}
+.mc{opacity:0;animation:fadeInUp 0.35s ease forwards;}
+
+/* TABS */
+.page-tabs{display:flex;gap:0;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;}
+.page-tab{padding:12px 18px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;}
+.page-tab:hover{color:var(--text);}
+.page-tab.active{color:var(--machines);border-bottom-color:var(--machines);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* SELLER PROFILE MINI */
+.seller-mini{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:8px;padding:10px 12px;margin-bottom:12px;}
+.sm-avatar{width:36px;height:36px;border-radius:8px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sm-info{flex:1;}
+.sm-name{font-size:12px;font-weight:600;color:var(--text);}
+.sm-meta{font-size:10px;color:var(--muted);}
+.sm-badge{background:var(--machines-light);color:var(--machines);font-size:9px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid rgba(124,58,237,0.15);}
+
+/* PROTECT HINT */
+.protect-hint{background:linear-gradient(90deg,rgba(37,99,235,0.08),rgba(22,163,74,0.08));border:1px solid rgba(37,99,235,0.15);border-radius:8px;padding:10px 14px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:10px;}
+.protect-hint strong{color:var(--accent3);}
+
+/* RESPONSIVE */
+@media(max-width:900px){.page-layout{grid-template-columns:1fr;}.sidebar{display:none;}}
+@media(max-width:600px){.machines-grid{grid-template-columns:1fr;}.stats-bar{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="unitbay-suche.html" class="nav-logo">
+    <div class="logo-text"><span class="logo-ub">unit</span><span class="logo-b">bay</span></div>
+    <div class="logo-badge">Machines</div>
+  </a>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="CNC-Fräse, Spritzguss, Laser, Blechbearbeitung ..." id="main-search" oninput="filterMachines()">
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+    <a href="unitbay-suche.html" class="btn btn-ghost btn-sm">← Hersteller</a>
+    <button class="btn btn-machines btn-sm" onclick="openModal('sell-modal')">+ Maschine inserieren</button>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="machines-hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-left">
+        <h1>⚙️ Unitbay Machines<br>Der B2B-Marktplatz für Fertigungsmaschinen</h1>
+        <p>Kauf, Verkauf und Leasing von Neu- und Gebrauchtmaschinen direkt zwischen verifizierten Herstellern und Einkäufern. Keine Makler, keine versteckten Kosten.</p>
+        <div class="hero-cats">
+          <span class="hero-cat active" onclick="filterCat('alle')">Alle Kategorien</span>
+          <span class="hero-cat" onclick="filterCat('cnc')">CNC & Fräsen</span>
+          <span class="hero-cat" onclick="filterCat('spritzguss')">Spritzguss</span>
+          <span class="hero-cat" onclick="filterCat('laser')">Laser & Schneiden</span>
+          <span class="hero-cat" onclick="filterCat('drehen')">Drehen</span>
+          <span class="hero-cat" onclick="filterCat('blech')">Blechbearbeitung</span>
+          <span class="hero-cat" onclick="filterCat('messen')">Messtechnik</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-val">1.847</div>
+            <div class="hero-stat-label">Inserate</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">423</div>
+            <div class="hero-stat-label">Verkäufer</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">94%</div>
+            <div class="hero-stat-label">Verifiziert</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-val">Ø 6 Tage</div>
+            <div class="hero-stat-label">bis Abschluss</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE TABS -->
+<div class="page-tabs">
+  <div class="page-tab active" onclick="switchTab('marktplatz', this)">🛒 Marktplatz</div>
+  <div class="page-tab" onclick="switchTab('auktionen', this)">🔨 Auktionen <span style="background:#dc2626;color:#fff;font-size:9px;padding:1px 5px;border-radius:10px;margin-left:4px;">8 live</span></div>
+  <div class="page-tab" onclick="switchTab('leasing', this)">📋 Leasing & Miete</div>
+  <div class="page-tab" onclick="switchTab('alerts', this)">🔔 Suchalarme</div>
+</div>
+
+<!-- MARKTPLATZ TAB -->
+<div class="tab-content active" id="tab-marktplatz">
+<div class="page-layout">
+
+<!-- SIDEBAR FILTER -->
+<aside class="sidebar">
+  <div class="filter-section">
+    <div class="filter-title">Zustand <span class="filter-reset" onclick="">Reset</span></div>
+    <div class="condition-pills">
+      <span class="cond-pill active" onclick="togglePill(this)">Alle</span>
+      <span class="cond-pill" onclick="togglePill(this)">Neumaschine</span>
+      <span class="cond-pill" onclick="togglePill(this)">Gebraucht</span>
+      <span class="cond-pill" onclick="togglePill(this)">Generalüberholt</span>
+    </div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Preis (€)</div>
+    <div class="price-range">
+      <input class="price-input" type="number" placeholder="Min" id="price-min" oninput="filterMachines()">
+      <input class="price-input" type="number" placeholder="Max" id="price-max" oninput="filterMachines()">
+    </div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Kategorie</div>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox" checked oninput="filterMachines()"><span class="check-label">CNC-Fräsen</span><span class="check-count">312</span></label>
+      <label class="check-item"><input type="checkbox" checked oninput="filterMachines()"><span class="check-label">Spritzguss</span><span class="check-count">198</span></label>
+      <label class="check-item"><input type="checkbox" checked oninput="filterMachines()"><span class="check-label">Laserbearbeitung</span><span class="check-count">245</span></label>
+      <label class="check-item"><input type="checkbox" checked oninput="filterMachines()"><span class="check-label">Drehmaschinen</span><span class="check-count">167</span></label>
+      <label class="check-item"><input type="checkbox" checked oninput="filterMachines()"><span class="check-label">Blechbearbeitung</span><span class="check-count">143</span></label>
+      <label class="check-item"><input type="checkbox" oninput="filterMachines()"><span class="check-label">Schweißen</span><span class="check-count">89</span></label>
+      <label class="check-item"><input type="checkbox" oninput="filterMachines()"><span class="check-label">Messtechnik</span><span class="check-count">124</span></label>
+      <label class="check-item"><input type="checkbox" oninput="filterMachines()"><span class="check-label">Robotik & Automation</span><span class="check-count">76</span></label>
+    </div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Hersteller</div>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox"><span class="check-label">DMG Mori</span><span class="check-count">87</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Trumpf</span><span class="check-count">64</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Haas</span><span class="check-count">52</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Arburg</span><span class="check-count">48</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Mazak</span><span class="check-count">41</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Engel</span><span class="check-count">39</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Bystronic</span><span class="check-count">33</span></label>
+    </div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Baujahr ab: <span id="yr-val" style="color:var(--machines);font-family:'DM Mono',monospace;">2015</span></div>
+    <input class="yr-slider" type="range" min="1990" max="2025" value="2015" id="yr-slider" oninput="document.getElementById('yr-val').textContent=this.value">
+    <div class="yr-labels"><span>1990</span><span>2010</span><span>2025</span></div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Region</div>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox" checked><span class="check-label">NRW</span><span class="check-count">423</span></label>
+      <label class="check-item"><input type="checkbox" checked><span class="check-label">Bayern</span><span class="check-count">312</span></label>
+      <label class="check-item"><input type="checkbox" checked><span class="check-label">BW</span><span class="check-count">287</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Niedersachsen</span><span class="check-count">198</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Sachsen</span><span class="check-count">145</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">International</span><span class="check-count">482</span></label>
+    </div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Transaktion</div>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox" checked><span class="check-label">Kauf (Sofort)</span><span class="check-count">1.241</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Auktion</span><span class="check-count">86</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Leasing möglich</span><span class="check-count">398</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Miete / Stundenweise</span><span class="check-count">122</span></label>
+    </div>
+  </div>
+  <div class="filter-sep"></div>
+
+  <div class="filter-section">
+    <div class="filter-title">Vertrauen</div>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox" checked><span class="check-label">Nur Verifizierte Verkäufer</span><span class="check-count">1.728</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Unitbay Protect</span><span class="check-count">934</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Mit Betriebsvideo</span><span class="check-count">512</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-label">Mit Servicebuch</span><span class="check-count">678</span></label>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+  <!-- STATS BAR -->
+  <div class="stats-bar fade-in">
+    <div class="stat-cell">
+      <div class="stat-val purple">1.847</div>
+      <div class="stat-label">Aktive Inserate</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val green">+47</div>
+      <div class="stat-label">Neu diese Woche</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val blue">94%</div>
+      <div class="stat-label">Verifizierte Verkäufer</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val orange">8</div>
+      <div class="stat-label">Laufende Auktionen</div>
+    </div>
+  </div>
+
+  <!-- PROTECT HINT -->
+  <div class="highlight-strip fade-in">
+    <div class="hs-icon">🛡</div>
+    <div class="hs-text">
+      <strong>Unitbay Protect für Maschinenkäufe</strong>
+      <p>Zahlung erst nach Maschinenannahme. Dokumente geprüft, Zustand bestätigt. Absicherung bis 500.000 €.</p>
+    </div>
+    <div class="hs-action">
+      <button class="btn btn-sm" style="background:var(--accent3);color:#fff;border:none;">Mehr erfahren</button>
+    </div>
+  </div>
+
+  <!-- SELL BANNER -->
+  <div class="sell-banner fade-in">
+    <div class="sb-left">
+      <h3>🏭 Maschine zu verkaufen?</h3>
+      <p>Inseriere kostenlos – nur bei Verkauf fällt eine Provision an</p>
+      <div class="sb-perks">
+        <span class="sb-perk">Kostenlos inserieren</span>
+        <span class="sb-perk">2,5% Provision bei Verkauf</span>
+        <span class="sb-perk">Verifizierte Käufer</span>
+        <span class="sb-perk">Treuhand-Zahlung</span>
+      </div>
+    </div>
+    <button class="btn btn-machines" onclick="openModal('sell-modal')">Jetzt inserieren →</button>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="result-count"><strong id="result-count">1.247</strong> Maschinen gefunden</span>
+    </div>
+    <div class="toolbar-right">
+      <select class="sort-select" id="sort-sel">
+        <option>Relevanz</option>
+        <option>Preis aufsteigend</option>
+        <option>Preis absteigend</option>
+        <option>Neueste zuerst</option>
+        <option>Baujahr neueste</option>
+        <option>Entfernung</option>
+      </select>
+      <div class="view-toggle">
+        <button class="vt-btn active" onclick="setView('grid', this)" title="Rasteransicht">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="vt-btn" onclick="setView('list', this)" title="Listenansicht">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE FILTERS -->
+  <div class="af-bar">
+    <span class="af-tag">NRW <span onclick="this.parentElement.remove()">×</span></span>
+    <span class="af-tag">Bayern <span onclick="this.parentElement.remove()">×</span></span>
+    <span class="af-tag">BW <span onclick="this.parentElement.remove()">×</span></span>
+    <span class="af-tag">Verifiziert <span onclick="this.parentElement.remove()">×</span></span>
+    <span class="af-clear" onclick="document.querySelectorAll('.af-tag').forEach(t=>t.remove())">Alle Filter löschen</span>
+  </div>
+
+  <!-- FEATURED SECTION -->
+  <div class="section-head">
+    <div class="section-title">⭐ Featured – Top-Inserate</div>
+    <a href="#" class="section-link">Alle ansehen →</a>
+  </div>
+
+  <!-- MACHINES GRID -->
+  <div class="machines-grid" id="machines-grid">
+
+    <!-- CARD 1 – FEATURED CNC -->
+    <div class="mc featured" style="animation-delay:0.05s" onclick="openModal('detail-modal')">
+      <div class="mc-img" style="background:linear-gradient(135deg,#1e3a5f,#1e40af);">
+        <div style="position:relative;z-index:1;font-size:52px;">🔧</div>
+        <div class="mc-badges">
+          <span class="mc-badge featured">⭐ Featured</span>
+          <span class="mc-badge used">Gebraucht</span>
+        </div>
+        <div class="mc-price-corner vb">89.500 €</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-name">DMG Mori DMU 50 – 5-Achs CNC-Fräszentrum</div>
+          <button class="mc-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+        </div>
+        <div class="mc-meta">
+          <span>Bj. 2019</span><div class="mc-meta-dot"></div>
+          <span>12.400 Bh.</span><div class="mc-meta-dot"></div>
+          <span>📍 Dortmund, NRW</span>
+        </div>
+        <div class="mc-specs">
+          <div class="mc-spec"><div class="mc-spec-label">Verfahrweg X</div><div class="mc-spec-val">500 mm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Spindel</div><div class="mc-spec-val">18.000 rpm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Steuerung</div><div class="mc-spec-val">Siemens 840D</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Tischgröße</div><div class="mc-spec-val">Ø 500 mm</div></div>
+        </div>
+        <div class="mc-tags">
+          <span class="mc-tag proc">5-Achs</span>
+          <span class="mc-tag proc">CNC-Fräsen</span>
+          <span class="mc-tag">Leasing möglich</span>
+          <span class="mc-tag">Servicebuch</span>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-seller">
+            <div class="mc-seller-dot"></div>
+            <span>Kunststofftechnik Müller GmbH <span style="color:var(--muted2);">· ✓ Premium</span></span>
+          </div>
+          <div class="mc-actions">
+            <button class="mc-btn mc-btn-ghost" onclick="event.stopPropagation()">Anfrage</button>
+            <button class="mc-btn mc-btn-primary" onclick="event.stopPropagation()">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 – LASER -->
+    <div class="mc" style="animation-delay:0.1s" onclick="openModal('detail-modal')">
+      <div class="auction-bar">
+        <span class="auction-label">🔴 Auktion läuft</span>
+        <span class="auction-countdown" id="countdown1">02:14:38</span>
+        <span class="auction-bids">14 Gebote</span>
+      </div>
+      <div class="mc-img" style="background:linear-gradient(135deg,#4a0012,#7f1d1d);">
+        <div style="position:relative;z-index:1;font-size:52px;">⚡</div>
+        <div class="mc-badges">
+          <span class="mc-badge auction">AUKTION</span>
+          <span class="mc-badge used">Gebraucht</span>
+        </div>
+        <div class="mc-price-corner">ab 24.000 €</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-name">Trumpf TruLaser 3030 – CO₂ Laserschneidanlage</div>
+          <button class="mc-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+        </div>
+        <div class="mc-meta">
+          <span>Bj. 2017</span><div class="mc-meta-dot"></div>
+          <span>28.100 Bh.</span><div class="mc-meta-dot"></div>
+          <span>📍 Stuttgart, BW</span>
+        </div>
+        <div class="mc-specs">
+          <div class="mc-spec"><div class="mc-spec-label">Leistung</div><div class="mc-spec-val">4 kW</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Schneidbereich</div><div class="mc-spec-val">3.000×1.500</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Max. Blech</div><div class="mc-spec-val">25 mm Stahl</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Steuerung</div><div class="mc-spec-val">Trumpf TNC</div></div>
+        </div>
+        <div class="mc-tags">
+          <span class="mc-tag proc">Laserschneiden</span>
+          <span class="mc-tag proc">CO₂</span>
+          <span class="mc-tag">Stahl / Alu / Edelstahl</span>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-seller">
+            <div class="mc-seller-dot"></div>
+            <span>Metallbau König GmbH <span style="color:var(--muted2);">· ✓ Verifiziert</span></span>
+          </div>
+          <div class="mc-actions">
+            <button class="mc-btn mc-btn-ghost" onclick="event.stopPropagation()">Beobachten</button>
+            <button class="mc-btn" style="background:#dc2626;color:#fff;border:none;" onclick="event.stopPropagation()">Bieten</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 – SPRITZGUSS -->
+    <div class="mc" style="animation-delay:0.15s" onclick="openModal('detail-modal')">
+      <div class="mc-img" style="background:linear-gradient(135deg,#14532d,#166534);">
+        <div style="position:relative;z-index:1;font-size:52px;">🏭</div>
+        <div class="mc-badges">
+          <span class="mc-badge new">Neumaschine</span>
+        </div>
+        <div class="mc-price-corner">158.000 €</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-name">Arburg Allrounder 370 A – Elektrische Spritzgussmaschine</div>
+          <button class="mc-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+        </div>
+        <div class="mc-meta">
+          <span>Bj. 2024 (Neu)</span><div class="mc-meta-dot"></div>
+          <span>0 Bh.</span><div class="mc-meta-dot"></div>
+          <span>📍 München, Bayern</span>
+        </div>
+        <div class="mc-specs">
+          <div class="mc-spec"><div class="mc-spec-label">Schließkraft</div><div class="mc-spec-val">700 kN</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Schussgewicht</div><div class="mc-spec-val">180 g PS</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Steuerung</div><div class="mc-spec-val">Gestica</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Antrieb</div><div class="mc-spec-val">Elektrisch</div></div>
+        </div>
+        <div class="mc-tags">
+          <span class="mc-tag proc">Spritzguss</span>
+          <span class="mc-tag proc">Elektro-Antrieb</span>
+          <span class="mc-tag">Leasing ab 1.890€/Monat</span>
+          <span class="mc-tag">Garantie 2J.</span>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-seller">
+            <div class="mc-seller-dot"></div>
+            <span>Arburg Händler Bayern <span style="color:var(--muted2);">· ✓ Premium</span></span>
+          </div>
+          <div class="mc-actions">
+            <button class="mc-btn mc-btn-ghost" onclick="event.stopPropagation()">Anfrage</button>
+            <button class="mc-btn mc-btn-primary" onclick="event.stopPropagation()">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 – DREHMASCHINE -->
+    <div class="mc" style="animation-delay:0.2s" onclick="openModal('detail-modal')">
+      <div class="mc-img" style="background:linear-gradient(135deg,#431407,#7c2d12);">
+        <div style="position:relative;z-index:1;font-size:52px;">🔩</div>
+        <div class="mc-badges">
+          <span class="mc-badge refurb">Generalüberholt</span>
+        </div>
+        <div class="mc-price-corner">34.900 €</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-name">Mazak QTN-200 – CNC-Drehmaschine mit Gegenspindel</div>
+          <button class="mc-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+        </div>
+        <div class="mc-meta">
+          <span>Bj. 2015</span><div class="mc-meta-dot"></div>
+          <span>Generalüberholt 2023</span><div class="mc-meta-dot"></div>
+          <span>📍 Köln, NRW</span>
+        </div>
+        <div class="mc-specs">
+          <div class="mc-spec"><div class="mc-spec-label">Max. Drehl.</div><div class="mc-spec-val">Ø 350 mm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Spindel</div><div class="mc-spec-val">4.000 rpm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Reitstockweg</div><div class="mc-spec-val">1.000 mm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Steuerung</div><div class="mc-spec-val">Mazatrol</div></div>
+        </div>
+        <div class="mc-tags">
+          <span class="mc-tag proc">CNC-Drehen</span>
+          <span class="mc-tag">Gegenspindel</span>
+          <span class="mc-tag">Y-Achse</span>
+          <span class="mc-tag">Mit Servicebuch</span>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-seller">
+            <div class="mc-seller-dot"></div>
+            <span>Dreh & Fräs GmbH <span style="color:var(--muted2);">· ✓ Verifiziert</span></span>
+          </div>
+          <div class="mc-actions">
+            <button class="mc-btn mc-btn-ghost" onclick="event.stopPropagation()">Anfrage</button>
+            <button class="mc-btn mc-btn-primary" onclick="event.stopPropagation()">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 – FIBER LASER -->
+    <div class="mc" style="animation-delay:0.25s" onclick="openModal('detail-modal')">
+      <div class="mc-img" style="background:linear-gradient(135deg,#0c4a6e,#075985);">
+        <div style="position:relative;z-index:1;font-size:52px;">💡</div>
+        <div class="mc-badges">
+          <span class="mc-badge new">Neumaschine</span>
+        </div>
+        <div class="mc-price-corner">72.000 €</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-name">Bystronic ByStar Fiber 3015 – 6 kW Faserlaser</div>
+          <button class="mc-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+        </div>
+        <div class="mc-meta">
+          <span>Bj. 2023</span><div class="mc-meta-dot"></div>
+          <span>Neumaschine</span><div class="mc-meta-dot"></div>
+          <span>📍 Nürnberg, Bayern</span>
+        </div>
+        <div class="mc-specs">
+          <div class="mc-spec"><div class="mc-spec-label">Leistung</div><div class="mc-spec-val">6 kW</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Schneidbereich</div><div class="mc-spec-val">3.000×1.500</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Max. Edelstahl</div><div class="mc-spec-val">15 mm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Max. Kupfer</div><div class="mc-spec-val">8 mm</div></div>
+        </div>
+        <div class="mc-tags">
+          <span class="mc-tag proc">Faserlaser</span>
+          <span class="mc-tag proc">Blechbearbeitung</span>
+          <span class="mc-tag">Automatische Entladung</span>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-seller">
+            <div class="mc-seller-dot"></div>
+            <span>LasertechPro Bayern <span style="color:var(--muted2);">· ✓ Premium</span></span>
+          </div>
+          <div class="mc-actions">
+            <button class="mc-btn mc-btn-ghost" onclick="event.stopPropagation()">Anfrage</button>
+            <button class="mc-btn mc-btn-primary" onclick="event.stopPropagation()">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 – KOORDINATENMESSMASCHINE -->
+    <div class="mc" style="animation-delay:0.3s" onclick="openModal('detail-modal')">
+      <div class="mc-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+        <div style="position:relative;z-index:1;font-size:52px;">📐</div>
+        <div class="mc-badges">
+          <span class="mc-badge used">Gebraucht</span>
+        </div>
+        <div class="mc-price-corner">48.500 €</div>
+      </div>
+      <div class="mc-body">
+        <div class="mc-top">
+          <div class="mc-name">Zeiss Contura G2 – Koordinatenmessmaschine 3D</div>
+          <button class="mc-fav" onclick="event.stopPropagation();toggleFav(this)">♡</button>
+        </div>
+        <div class="mc-meta">
+          <span>Bj. 2018</span><div class="mc-meta-dot"></div>
+          <span>Kalibriert 04/2026</span><div class="mc-meta-dot"></div>
+          <span>📍 Stuttgart, BW</span>
+        </div>
+        <div class="mc-specs">
+          <div class="mc-spec"><div class="mc-spec-label">Messbereich</div><div class="mc-spec-val">700×700×600</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">MPEe</div><div class="mc-spec-val">1,9 + L/333 µm</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Software</div><div class="mc-spec-val">Calypso 2023</div></div>
+          <div class="mc-spec"><div class="mc-spec-label">Antastsystem</div><div class="mc-spec-val">RDS + VAST</div></div>
+        </div>
+        <div class="mc-tags">
+          <span class="mc-tag proc">Messtechnik</span>
+          <span class="mc-tag proc">3D-Messung</span>
+          <span class="mc-tag">ISO 10360</span>
+          <span class="mc-tag">Mit Kalibrierprotokoll</span>
+        </div>
+        <div class="mc-footer">
+          <div class="mc-seller">
+            <div class="mc-seller-dot"></div>
+            <span>Präzision360 GmbH <span style="color:var(--muted2);">· ✓ Verifiziert</span></span>
+          </div>
+          <div class="mc-actions">
+            <button class="mc-btn mc-btn-ghost" onclick="event.stopPropagation()">Anfrage</button>
+            <button class="mc-btn mc-btn-primary" onclick="event.stopPropagation()">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end grid -->
+
+  <!-- LOAD MORE -->
+  <div style="text-align:center;margin-top:28px;padding-bottom:32px;">
+    <button class="btn btn-ghost" onclick="loadMore()">Weitere 24 Maschinen laden ↓</button>
+  </div>
+
+</main>
+</div><!-- end page-layout -->
+</div><!-- end tab-marktplatz -->
+
+<!-- AUKTIONEN TAB -->
+<div class="tab-content" id="tab-auktionen">
+  <div style="padding:32px;text-align:center;color:var(--muted);">
+    <div style="font-size:48px;margin-bottom:12px;">🔨</div>
+    <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px;">8 laufende Auktionen</div>
+    <div style="font-size:13px;color:var(--muted);">Biete auf verifizierte Maschinen – sicher durch Unitbay Protect</div>
+  </div>
+</div>
+
+<!-- LEASING TAB -->
+<div class="tab-content" id="tab-leasing">
+  <div style="padding:32px;text-align:center;color:var(--muted);">
+    <div style="font-size:48px;margin-bottom:12px;">📋</div>
+    <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px;">398 Leasing-Angebote</div>
+    <div style="font-size:13px;color:var(--muted);">Maschinen mieten oder leasen – ohne Kapitalbindung</div>
+  </div>
+</div>
+
+<!-- ALERTS TAB -->
+<div class="tab-content" id="tab-alerts">
+  <div style="padding:32px;max-width:480px;margin:0 auto;">
+    <div style="font-size:48px;margin-bottom:12px;text-align:center;">🔔</div>
+    <div style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px;text-align:center;">Suchalarme einrichten</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px;text-align:center;">Wir benachrichtigen dich sofort, wenn eine passende Maschine inseriert wird.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input class="form-input" type="text" placeholder="Maschinenbeschreibung (z.B. 'DMG Mori 5-Achs')">
+      <select class="form-select"><option>Alle Kategorien</option><option>CNC & Fräsen</option><option>Spritzguss</option><option>Laserbearbeitung</option></select>
+      <div style="display:flex;gap:8px;">
+        <input class="price-input" type="number" placeholder="Max. Preis (€)" style="flex:1;">
+      </div>
+      <button class="btn btn-machines" style="justify-content:center;">Suchalarm aktivieren 🔔</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DETAIL -->
+<div class="modal-overlay" id="detail-modal" onclick="closeModal(event,'detail-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title">⚙️ DMG Mori DMU 50 – 5-Achs CNC-Fräszentrum</div>
+      <button class="modal-close" onclick="closeModalById('detail-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <!-- Machine Image Placeholder -->
+      <div style="height:180px;background:linear-gradient(135deg,#1e3a5f,#1e40af);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:16px;">🔧</div>
+
+      <!-- Price + Badges -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:26px;font-weight:700;font-family:'DM Mono',monospace;color:var(--machines);">89.500 €</div>
+          <div style="font-size:11px;color:var(--accent3);">+ Leasing ab 1.240 €/Monat möglich</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="mc-badge used" style="font-size:11px;padding:5px 12px;">Gebraucht</span>
+          <span style="background:var(--machines-light);color:var(--machines);font-size:11px;padding:5px 12px;border-radius:6px;font-weight:600;">🛡 Protect gesichert</span>
+        </div>
+      </div>
+
+      <!-- Specs Grid -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+        <div class="mc-spec"><div class="mc-spec-label">Hersteller</div><div class="mc-spec-val">DMG Mori</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Modell</div><div class="mc-spec-val">DMU 50</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Baujahr</div><div class="mc-spec-val">2019</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Betriebsstunden</div><div class="mc-spec-val">12.400 Bh.</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Verfahrweg X</div><div class="mc-spec-val">500 mm</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Verfahrweg Y</div><div class="mc-spec-val">450 mm</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Verfahrweg Z</div><div class="mc-spec-val">400 mm</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Spindel</div><div class="mc-spec-val">18.000 rpm</div></div>
+        <div class="mc-spec"><div class="mc-spec-label">Steuerung</div><div class="mc-spec-val">Siemens 840D sl</div></div>
+      </div>
+
+      <!-- Seller -->
+      <div class="seller-mini">
+        <div class="sm-avatar">🏭</div>
+        <div class="sm-info">
+          <div class="sm-name">Kunststofftechnik Müller GmbH</div>
+          <div class="sm-meta">Dortmund, NRW · ★★★★★ 4.8 · 24 Bewertungen · Mitglied seit 2021</div>
+        </div>
+        <span class="sm-badge">✓ Premium verifiziert</span>
+      </div>
+
+      <!-- Description -->
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px;">
+        Gepflegtes 5-Achs-Bearbeitungszentrum aus eigener Produktion. Maschine läuft einwandfrei. Komplettes Servicebuch vorhanden, letzte Wartung März 2026 durch DMG Mori Service. Verkauf wegen Kapazitätserweiterung mit neuerer Anlage. Besichtigung jederzeit möglich.
+      </div>
+
+      <!-- Protect Info -->
+      <div class="protect-hint">
+        <span>🛡</span>
+        <span><strong>Unitbay Protect:</strong> Zahlung wird erst nach deiner Abnahme freigegeben. Dokumente geprüft, Zustand vor Ort bestätigt.</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModalById('detail-modal')">Schließen</button>
+      <button class="btn btn-ghost btn-sm">📞 Rückruf anfragen</button>
+      <button class="btn btn-machines">Kaufanfrage senden →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: INSERIEREN -->
+<div class="modal-overlay" id="sell-modal" onclick="closeModal(event,'sell-modal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title">⚙️ Maschine inserieren</div>
+      <button class="modal-close" onclick="closeModalById('sell-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--machines-light);border:1px solid rgba(124,58,237,0.15);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--machines);">
+        ✓ Kostenlos inserieren · Provision nur bei Verkauf (2,5%) · Zahlung gesichert durch Unitbay Protect
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <div class="form-label">Maschinentyp *</div>
+          <input class="form-input" type="text" placeholder="z.B. CNC-Fräszentrum, Spritzguss ...">
+        </div>
+        <div class="form-group">
+          <div class="form-label">Hersteller *</div>
+          <input class="form-input" type="text" placeholder="z.B. DMG Mori, Trumpf ...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <div class="form-label">Modell *</div>
+          <input class="form-input" type="text" placeholder="z.B. DMU 50">
+        </div>
+        <div class="form-group">
+          <div class="form-label">Baujahr *</div>
+          <input class="form-input" type="number" placeholder="z.B. 2019">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <div class="form-label">Betriebsstunden</div>
+          <input class="form-input" type="number" placeholder="z.B. 12400">
+        </div>
+        <div class="form-group">
+          <div class="form-label">Zustand *</div>
+          <select class="form-select">
+            <option>Neumaschine</option>
+            <option>Gebraucht – sehr gut</option>
+            <option>Gebraucht – gut</option>
+            <option>Generalüberholt</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <div class="form-label">Preis (€) *</div>
+          <input class="form-input" type="number" placeholder="z.B. 89500">
+        </div>
+        <div class="form-group">
+          <div class="form-label">Transaktionsart</div>
+          <select class="form-select">
+            <option>Sofortkauf (Festpreis)</option>
+            <option>Verhandlungsbasis</option>
+            <option>Auktion</option>
+            <option>Leasing / Miete</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <div class="form-label">Beschreibung</div>
+          <textarea class="form-input form-textarea" placeholder="Zustand, Ausstattung, Servicebuch, Besonderheiten ..."></textarea>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <div class="form-label">Fotos / Videos hochladen</div>
+        <div class="upload-zone" onclick="alert('Datei-Upload (Demo)')">
+          <div class="upload-zone-icon">📷</div>
+          <div class="upload-zone-text">Bilder hierher ziehen oder klicken<br><span style="font-size:10px;color:var(--muted2);">Max. 20 MB · JPG, PNG, MP4</span></div>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;">
+        <input type="checkbox" checked style="accent-color:var(--machines);">
+        Inserat mit Unitbay Protect absichern (empfohlen)
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModalById('sell-modal')">Abbrechen</button>
+      <button class="btn btn-machines">Inserat veröffentlichen →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// THEME
+const th = localStorage.getItem('ub-theme') || 'light';
+if(th === 'dark') document.documentElement.setAttribute('data-theme','dark');
+document.getElementById('theme-btn').textContent = th === 'dark' ? '☀️ Light' : '🌙 Dark';
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('ub-theme', next);
+  document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+}
+
+// TABS
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+// MODAL
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e, id) {
+  if(e.target === document.getElementById(id)) closeModalById(id);
+}
+function closeModalById(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// FAVORITES
+function toggleFav(btn) {
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+}
+
+// VIEW TOGGLE
+function setView(mode, btn) {
+  document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('machines-grid');
+  if(mode === 'list') grid.classList.add('list-view');
+  else grid.classList.remove('list-view');
+}
+
+// CONDITION PILLS
+function togglePill(el) {
+  el.classList.toggle('active');
+}
+
+// CAT FILTER (hero)
+function filterCat(cat) {
+  document.querySelectorAll('.hero-cat').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// FILTER (demo)
+function filterMachines() {
+  const q = document.getElementById('main-search').value.toLowerCase();
+  const cards = document.querySelectorAll('.mc');
+  let count = 0;
+  cards.forEach(c => {
+    const text = c.textContent.toLowerCase();
+    const show = !q || text.includes(q);
+    c.style.display = show ? '' : 'none';
+    if(show) count++;
+  });
+  document.getElementById('result-count').textContent = count > 0 ? count.toLocaleString('de') : '0';
+}
+
+// LOAD MORE (demo)
+function loadMore() {
+  const grid = document.getElementById('machines-grid');
+  const btn = event.target;
+  btn.textContent = 'Lade ...';
+  setTimeout(() => {
+    btn.textContent = 'Alle Maschinen geladen ✓';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+  }, 800);
+}
+
+// AUCTION COUNTDOWN
+function updateCountdown() {
+  const el = document.getElementById('countdown1');
+  if(!el) return;
+  const parts = el.textContent.split(':').map(Number);
+  let secs = parts[0]*3600 + parts[1]*60 + parts[2] - 1;
+  if(secs < 0) secs = 0;
+  const h = Math.floor(secs/3600);
+  const m = Math.floor((secs%3600)/60);
+  const s = secs % 60;
+  el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+setInterval(updateCountdown, 1000);
+
+// KEYBOARD ESC
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+</script>
+</body>
+</html>

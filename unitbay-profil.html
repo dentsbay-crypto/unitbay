@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitbay – Hersteller-Profil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface2: #eef0f4;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent2: #0ea5e9;
+  --accent3: #16a34a;
+  --accent4: #ea580c;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+  --nav-bg: rgba(247,248,250,0.95);
+}
+[data-theme="dark"] {
+  --bg: #13161e;
+  --surface: #1c2030;
+  --surface2: #242838;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --accent2: #38bdf8;
+  --accent3: #4ade80;
+  --accent4: #fb923c;
+  --text: #e8eaf0;
+  --muted: #8892a4;
+  --muted2: #6b7280;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.4), 0 8px 32px rgba(0,0,0,0.3);
+  --nav-bg: rgba(19,22,30,0.95);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.nav-logo svg text { transition: fill 0.2s; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+}
+.btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--muted); }
+.btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-icon { padding: 8px; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.18s; }
+.btn-icon:hover { color: var(--text); border-color: var(--border2); }
+
+/* LAYOUT */
+.page { max-width: 1140px; margin: 0 auto; padding: 32px 24px; }
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+.main { display: flex; flex-direction: column; gap: 20px; }
+.sidebar { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 72px; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.2px; }
+.card-body { padding: 20px; }
+
+/* PROFILE HEADER */
+.profile-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.profile-cover {
+  height: 120px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0f2fe 100%);
+  position: relative;
+}
+[data-theme="dark"] .profile-cover {
+  background: linear-gradient(135deg, #1e3a5f 0%, #1e3a8a 50%, #0c4a6e 100%);
+}
+.profile-cover-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.profile-info { padding: 0 24px 24px; }
+.profile-avatar-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -32px; margin-bottom: 16px; }
+.profile-avatar {
+  width: 72px; height: 72px;
+  background: var(--surface);
+  border: 3px solid var(--surface);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: var(--shadow2);
+  position: relative;
+}
+.profile-avatar-actions { display: flex; gap: 8px; }
+
+.profile-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.profile-name { font-size: 20px; font-weight: 600; }
+.verify-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.vb-standard { background: rgba(37,99,235,0.1); color: var(--accent); border: 1px solid rgba(37,99,235,0.2); }
+.vb-premium { background: rgba(22,163,74,0.1); color: var(--accent3); border: 1px solid rgba(22,163,74,0.2); }
+
+.profile-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.meta-item { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.meta-item svg { flex-shrink: 0; }
+
+.profile-desc { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 680px; }
+
+.profile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.ptag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.ptag.blue { background: rgba(37,99,235,0.08); color: var(--accent); border-color: rgba(37,99,235,0.15); }
+
+/* STATS ROW */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+.stat-item { background: var(--surface); padding: 16px 20px; text-align: center; }
+.stat-val { font-size: 22px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 4px; }
+.stat-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+.stat-val.blue { color: var(--accent); }
+
+/* LEISTUNGEN / CATEGORIES */
+.leistung-list { display: flex; flex-direction: column; gap: 12px; }
+.leistung-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.18s;
+}
+.leistung-item:hover { border-color: var(--border2); }
+.leistung-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: background 0.15s;
+}
+.leistung-header:hover { background: var(--surface2); }
+.leistung-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.li-blue { background: rgba(37,99,235,0.08); }
+.li-sky { background: rgba(14,165,233,0.08); }
+.li-green { background: rgba(22,163,74,0.08); }
+.li-orange { background: rgba(234,88,12,0.08); }
+
+.leistung-name { font-size: 14px; font-weight: 600; flex: 1; }
+.leistung-count { font-size: 12px; color: var(--muted); }
+.leistung-arrow { color: var(--muted2); font-size: 11px; transition: transform 0.2s; }
+.leistung-item.open .leistung-arrow { transform: rotate(90deg); }
+
+.leistung-body { display: none; padding: 0 16px 16px; background: var(--surface); }
+.leistung-item.open .leistung-body { display: block; }
+
+.sub-items { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.sub-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.sub-item:hover { border-color: var(--accent); background: var(--accent-light); }
+.sub-name { font-size: 13px; font-weight: 500; flex: 1; }
+.sub-tags { display: flex; gap: 5px; }
+.stag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+}
+.sub-warn {
+  font-size: 10px;
+  color: var(--accent4);
+  background: rgba(234,88,12,0.08);
+  border: 1px solid rgba(234,88,12,0.15);
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: flex; align-items: center; gap: 3px;
+}
+
+.add-sub-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--border2);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.15s;
+  background: none;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+}
+.add-sub-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+.add-leistung-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--border2);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: none;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.add-leistung-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+/* VIDEO */
+.video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.video-wrap {
+  aspect-ratio: 16/9;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+.video-play-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  box-shadow: var(--shadow2);
+}
+.video-wrap:hover .video-play-btn { border-color: var(--accent); background: var(--accent); }
+.video-wrap:hover .video-play-icon { color: #fff; }
+.video-play-icon { color: var(--accent); font-size: 20px; margin-left: 3px; }
+.video-overlay-text {
+  position: absolute;
+  bottom: 12px; left: 12px;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+.video-meta { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.video-meta-title { font-size: 13px; font-weight: 500; }
+.video-meta-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* GALLERY */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gallery-item {
+  aspect-ratio: 1;
+  background: var(--surface2);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item:hover { border-color: var(--accent); transform: scale(1.02); }
+.gallery-item span { position: relative; z-index: 1; }
+
+/* KONTAKT SIDEBAR */
+.contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+.contact-person { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.contact-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact-name { font-size: 14px; font-weight: 600; }
+.contact-role { font-size: 12px; color: var(--muted); }
+.contact-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.contact-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.contact-item a { color: var(--accent); text-decoration: none; }
+.contact-item a:hover { text-decoration: underline; }
+
+/* PROTECT BADGE */
+.protect-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(22,163,74,0.06);
+  border: 1px solid rgba(22,163,74,0.15);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.pb-icon { font-size: 20px; }
+.pb-title { font-size: 13px; font-weight: 600; color: var(--accent3); }
+.pb-desc { font-size: 11px; color: var(--muted); }
+
+/* ANFRAGE FORM */
+.anfrage-form { display: flex; flex-direction: column; gap: 10px; }
+.form-input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 13px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s;
+  width: 100%;
+}
+.form-input:focus { border-color: var(--accent); background: var(--surface); }
+.form-input::placeholder { color: var(--muted2); }
+.form-textarea { resize: vertical; min-height: 80px; }
+
+/* KI ASSISTENT */
+.ki-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  box-shadow: var(--shadow2), 0 16px 48px rgba(37,99,235,0.12);
+  z-index: 200;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  transform-origin: bottom right;
+}
+.ki-panel.collapsed { transform: scale(0.95); opacity: 0; pointer-events: none; }
+
+.ki-header {
+  padding: 14px 16px;
+  background: linear-gradient(135deg,#6366f1 0%,#06b6d4 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.ki-avatar { position:relative; width:36px; height:36px; flex-shrink:0; }
+.ki-avatar-pulse {
+  position:absolute; inset:0; border-radius:50%;
+  background:rgba(255,255,255,0.35);
+  animation:ki-pulse 2s ease-out infinite;
+}
+.ki-avatar-pulse2 { animation-delay:0.45s; opacity:0.6; }
+@keyframes ki-pulse {
+  0%  { transform:scale(1); opacity:0.8; }
+  70% { transform:scale(1.8); opacity:0; }
+  100%{ transform:scale(1.8); opacity:0; }
+}
+.ki-avatar-core {
+  position:relative; z-index:2;
+  width:36px; height:36px; border-radius:50%;
+  background:rgba(255,255,255,0.92);
+  display:flex; align-items:center; justify-content:center;
+}
+.ki-title { font-size:13px; font-weight:600; color:#fff; flex:1; }
+.ki-subtitle { font-size:11px; color:rgba(255,255,255,0.8); }
+.ki-close { color:rgba(255,255,255,0.7); cursor:pointer; font-size:16px; padding:2px; }
+.ki-close:hover { color:#fff; }
+
+.ki-messages {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.ki-msg {
+  max-width: 88%;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ki-msg.bot {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  align-self: flex-start;
+  border-radius: 4px 10px 10px 10px;
+}
+.ki-msg.user {
+  background: var(--accent);
+  color: #fff;
+  align-self: flex-end;
+  border-radius: 10px 4px 10px 10px;
+}
+.ki-typing {
+  display: flex; gap: 4px; align-items: center;
+  padding: 9px 13px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px 10px 10px 10px;
+  width: fit-content;
+}
+.ki-typing span {
+  width: 6px; height: 6px;
+  background: var(--muted2);
+  border-radius: 50%;
+  animation: typing 1.2s infinite;
+}
+.ki-typing span:nth-child(2) { animation-delay: 0.2s; }
+.ki-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-4px)} }
+
+.ki-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+.ki-sug {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.ki-sug:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+.ki-input-row {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.ki-input {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  resize: none;
+  transition: border-color 0.18s;
+  min-height: 36px;
+  max-height: 80px;
+}
+.ki-input:focus { border-color: var(--accent); }
+.ki-input::placeholder { color: var(--muted2); }
+.ki-send {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.ki-send:hover { opacity: 0.85; transform: translateY(-1px); }
+
+/* KI TRIGGER */
+.ki-trigger {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 199;
+  background: transparent;
+  padding: 0;
+  transition: transform 0.2s;
+}
+.ki-trigger:hover { transform: scale(1.08); }
+.ki-trigger.hidden { opacity:0; pointer-events:none; }
+.ki-trigger-ring {
+  position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(#6366f1,#06b6d4,#10b981,#f59e0b,#ef4444,#6366f1);
+  animation:ki-spin 4s linear infinite;
+}
+.ki-trigger-inner {
+  position:absolute; inset:3px; border-radius:50%;
+  background:var(--bg);
+}
+.ki-trigger-core {
+  position:relative; z-index:2;
+  width:48px; height:48px; border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#06b6d4);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 16px rgba(99,102,241,0.4);
+}
+.ki-trigger-pulse {
+  position:absolute; inset:0; border-radius:50%;
+  border:2px solid #6366f1;
+  animation:ki-pulse 2s ease-out infinite;
+  opacity:0.6;
+}
+@keyframes ki-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+/* PROGRESS */
+.profile-progress { margin-bottom: 20px; }
+.progress-bar {
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+.progress-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+/* COMPLETENESS CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 6px; }
+.check-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.check-icon { width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; flex-shrink: 0; }
+.ci-done { background: rgba(22,163,74,0.1); color: var(--accent3); border: 1px solid rgba(22,163,74,0.2); }
+.ci-todo { background: var(--surface2); color: var(--muted2); border: 1px solid var(--border2); }
+.check-text { color: var(--muted); }
+.check-text.done { color: var(--text); }
+
+/* TABS */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); padding: 0 20px; }
+.tab {
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.18s;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* BEWERTUNGEN */
+.bewertung-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.bewertung-item:last-child { border: none; }
+.bew-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bew-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+.bew-name { font-size: 13px; font-weight: 500; }
+.bew-date { font-size: 11px; color: var(--muted2); margin-left: auto; }
+.stars { color: #f59e0b; font-size: 12px; letter-spacing: 1px; }
+.bew-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* THEME TOGGLE */
+.theme-toggle {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.theme-toggle:hover { color: var(--text); }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+@media(max-width:900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .ki-panel { width: calc(100vw - 32px); right: 16px; bottom: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="unitbay-suche.html" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" height="30">
+      <path d="M6 38 L6 6 L22 6" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 6 L54 38 L38 38" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="30" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#1e293b" letter-spacing="-0.5">UB</text>
+      <line x1="64" y1="8" x2="64" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="74" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#1e293b">unit</text>
+      <text x="122" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#2563eb">bay</text>
+    </svg>
+  </a>
+  <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);">
+    <a href="#" style="color:var(--muted);text-decoration:none;">Marktplatz</a>
+    <span>›</span>
+    <a href="#" style="color:var(--muted);text-decoration:none;">Kunststoff</a>
+    <span>›</span>
+    <span style="color:var(--text);">Kunststofftechnik Müller GmbH</span>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+    <a href="#anfrage" class="btn btn-primary btn-sm">Anfrage senden</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- PROFILE HEADER -->
+  <div class="profile-header fade-in" style="margin-bottom:20px;">
+    <div class="profile-cover">
+      <div class="profile-cover-pattern"></div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-avatar-row">
+        <div class="profile-avatar">🏭</div>
+        <div class="profile-avatar-actions">
+          <span class="verify-badge vb-standard">🔵 Standard verifiziert</span>
+          <span class="verify-badge vb-premium" style="margin-left:4px;">🟢 Unitbay Protect</span>
+        </div>
+      </div>
+      <div class="profile-name-row">
+        <div class="profile-name">Kunststofftechnik Müller GmbH</div>
+      </div>
+      <div class="profile-meta">
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Dortmund, NRW · 12 km von dir
+        </span>
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Gegründet 1987 · 85 Mitarbeiter
+        </span>
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Antwortzeit: Ø 4 Stunden
+        </span>
+        <span class="meta-item" style="color:var(--accent3);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          ISO 9001 · ISO 14001
+        </span>
+      </div>
+      <p class="profile-desc">Spezialist für Spritzguss und Formenbau seit über 35 Jahren. Wir fertigen Präzisionsteile aus Kunststoff für Automotive, Medizintechnik und Konsumgüter – von der Einzelentwicklung bis zur Großserie. Eigener Werkzeugbau im Haus.</p>
+      <div class="profile-tags">
+        <span class="ptag blue">Spritzguss</span>
+        <span class="ptag blue">Formenbau</span>
+        <span class="ptag blue">CNC-Fräsen</span>
+        <span class="ptag">PP · ABS · PE · PEEK</span>
+        <span class="ptag">Automotive</span>
+        <span class="ptag">Medizintechnik</span>
+        <span class="ptag">ab 500 Stk.</span>
+        <span class="ptag">Serienfertigung</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-val blue">4.8</div>
+        <div class="stat-lbl">Bewertung ★</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">142</div>
+        <div class="stat-lbl">Abschlüsse</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">98%</div>
+        <div class="stat-lbl">Pünktlichkeit</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">35+</div>
+        <div class="stat-lbl">Jahre Erfahrung</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="main">
+
+      <!-- LEISTUNGEN -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="card-title">Fertigungsleistungen</div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="font-size:11px;color:var(--accent3);background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.15);padding:2px 8px;border-radius:3px;">◆ KI-kategorisiert</span>
+            <button class="btn btn-ghost btn-sm" onclick="openKI('Ich möchte eine neue Fertigungsleistung hinzufügen')">+ Leistung hinzufügen</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="leistung-list">
+
+            <div class="leistung-item open">
+              <div class="leistung-header" onclick="toggleLeistung(this)">
+                <div class="leistung-icon li-blue">🔵</div>
+                <div class="leistung-name">Bauteile aus Kunststoff – Spritzguss</div>
+                <div class="leistung-count">3 Verfahren</div>
+                <div class="leistung-arrow">▶</div>
+              </div>
+              <div class="leistung-body">
+                <div class="sub-items">
+                  <div class="sub-item">
+                    <div class="sub-name">Spritzguss Serienfertigung</div>
+                    <div class="sub-tags">
+                      <span class="stag">PP</span>
+                      <span class="stag">ABS</span>
+                      <span class="stag">PE</span>
+                    </div>
+                    <div class="sub-warn">⚠ Form nötig</div>
+                  </div>
+                  <div class="sub-item">
+                    <div class="sub-name">2K-Spritzguss</div>
+                    <div class="sub-tags">
+                      <span class="stag">Hart/Weich</span>
+                      <span class="stag">Mehrkomponent.</span>
+                    </div>
+                    <div class="sub-warn">⚠ Form nötig</div>
+                  </div>
+                  <div class="sub-item">
+                    <div class="sub-name">Umspritzen von Einlegeteilen</div>
+                    <div class="sub-tags">
+                      <span class="stag">Metall/Kunststoff</span>
+                    </div>
+                  </div>
+                </div>
+                <button class="add-sub-btn" onclick="openKI('Ich möchte ein neues Unterverfahren für Spritzguss hinzufügen')">
+                  + Unterverfahren hinzufügen
+                </button>
+              </div>
+            </div>
+
+            <div class="leistung-item">
+              <div class="leistung-header" onclick="toggleLeistung(this)">
+                <div class="leistung-icon li-sky">🔧</div>
+                <div class="leistung-name">Werkzeug- und Formenbau</div>
+                <div class="leistung-count">2 Verfahren</div>
+                <div class="leistung-arrow">▶</div>
+              </div>
+              <div class="leistung-body">
+                <div class="sub-items">
+                  <div class="sub-item">
+                    <div class="sub-name">Spritzgussformen (1K & 2K)</div>
+                    <div class="sub-tags"><span class="stag">Stahl</span><span class="stag">Aluminium</span></div>
+                  </div>
+                  <div class="sub-item">
+                    <div class="sub-name">Prototypenwerkzeuge</div>
+                    <div class="sub-tags"><span class="stag">Schnell</span><span class="stag">Günstig</span></div>
+                  </div>
+                </div>
+                <button class="add-sub-btn" onclick="openKI('Ich möchte ein neues Unterverfahren für Formenbau hinzufügen')">
+                  + Unterverfahren hinzufügen
+                </button>
+              </div>
+            </div>
+
+            <div class="leistung-item">
+              <div class="leistung-header" onclick="toggleLeistung(this)">
+                <div class="leistung-icon li-green">⚙️</div>
+                <div class="leistung-name">CNC-Bearbeitung Kunststoff</div>
+                <div class="leistung-count">2 Verfahren</div>
+                <div class="leistung-arrow">▶</div>
+              </div>
+              <div class="leistung-body">
+                <div class="sub-items">
+                  <div class="sub-item">
+                    <div class="sub-name">CNC-Fräsen</div>
+                    <div class="sub-tags"><span class="stag">PEEK</span><span class="stag">Nylon</span><span class="stag">Acryl</span></div>
+                  </div>
+                  <div class="sub-item">
+                    <div class="sub-name">CNC-Drehen</div>
+                    <div class="sub-tags"><span class="stag">Rundteile</span><span class="stag">Präzision</span></div>
+                  </div>
+                </div>
+                <button class="add-sub-btn" onclick="openKI('Ich möchte ein neues Unterverfahren für CNC-Bearbeitung hinzufügen')">
+                  + Unterverfahren hinzufügen
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="add-leistung-btn" style="margin-top:16px;" onclick="openKI('Ich möchte eine komplett neue Fertigungskategorie zu meinem Profil hinzufügen')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Neue Fertigungskategorie hinzufügen
+          </button>
+        </div>
+      </div>
+
+      <!-- VIDEO -->
+      <div class="video-card fade-in">
+        <div class="card-header" style="border-bottom:none;">
+          <div class="card-title">Betriebsvideo</div>
+          <span style="font-size:11px;color:var(--accent3);background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.15);padding:2px 8px;border-radius:3px;">✓ Verifiziert</span>
+        </div>
+        <div class="video-wrap">
+          <div class="video-play-btn">
+            <span class="video-play-icon">▶</span>
+          </div>
+          <div class="video-overlay-text">Betriebsbesichtigung · 3:42 min</div>
+        </div>
+        <div class="video-meta">
+          <div>
+            <div class="video-meta-title">Kunststofftechnik Müller – Betrieb & Maschinenpark</div>
+            <div class="video-meta-sub">Aufgenommen im Rahmen der Standard-Verifizierung · Mai 2025</div>
+          </div>
+          <button class="btn btn-ghost btn-sm">Teilen</button>
+        </div>
+      </div>
+
+      <!-- TABS: FOTOS / ZERTIFIKATE / BEWERTUNGEN -->
+      <div class="card fade-in">
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('fotos', this)">Fotos & Muster</button>
+          <button class="tab" onclick="switchTab('zertifikate', this)">Zertifikate</button>
+          <button class="tab" onclick="switchTab('bewertungen', this)">Bewertungen (24)</button>
+        </div>
+
+        <div id="tab-fotos" class="tab-content active" style="padding:16px;">
+          <div class="gallery-grid">
+            <div class="gallery-item"><span>🔩</span></div>
+            <div class="gallery-item"><span>⚙️</span></div>
+            <div class="gallery-item"><span>🔧</span></div>
+            <div class="gallery-item"><span>🏭</span></div>
+            <div class="gallery-item"><span>📦</span></div>
+            <div class="gallery-item" style="border:1.5px dashed var(--border2);cursor:pointer;" onclick="openKI('Ich möchte Fotos meiner Produkte oder Maschinen hochladen')">
+              <span style="font-size:18px;color:var(--muted2);">+</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-zertifikate" class="tab-content" style="padding:16px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);">
+              <span style="font-size:22px;">📋</span>
+              <div>
+                <div style="font-size:13px;font-weight:500;">ISO 9001:2015</div>
+                <div style="font-size:11px;color:var(--muted);">Qualitätsmanagementsystem · gültig bis 12/2026</div>
+              </div>
+              <span style="margin-left:auto;font-size:11px;color:var(--accent3);">✓ Geprüft</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);">
+              <span style="font-size:22px;">🌿</span>
+              <div>
+                <div style="font-size:13px;font-weight:500;">ISO 14001:2015</div>
+                <div style="font-size:11px;color:var(--muted);">Umweltmanagementsystem · gültig bis 06/2026</div>
+              </div>
+              <span style="margin-left:auto;font-size:11px;color:var(--accent3);">✓ Geprüft</span>
+            </div>
+            <button class="add-leistung-btn" onclick="openKI('Ich möchte ein neues Zertifikat zu meinem Profil hinzufügen')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Zertifikat hinzufügen
+            </button>
+          </div>
+        </div>
+
+        <div id="tab-bewertungen" class="tab-content" style="padding:16px;">
+          <div style="display:flex;align-items:center;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+            <div style="text-align:center;">
+              <div style="font-size:40px;font-weight:600;color:var(--text);line-height:1;">4.8</div>
+              <div class="stars">★★★★★</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">24 Bewertungen</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span style="color:var(--muted);width:8px;">5</span>
+                <div class="progress-bar" style="flex:1;margin:0;"><div class="progress-fill" style="width:75%"></div></div>
+                <span style="color:var(--muted);width:20px;">18</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span style="color:var(--muted);width:8px;">4</span>
+                <div class="progress-bar" style="flex:1;margin:0;"><div class="progress-fill" style="width:20%"></div></div>
+                <span style="color:var(--muted);width:20px;">5</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span style="color:var(--muted);width:8px;">3</span>
+                <div class="progress-bar" style="flex:1;margin:0;"><div class="progress-fill" style="width:4%"></div></div>
+                <span style="color:var(--muted);width:20px;">1</span>
+              </div>
+            </div>
+          </div>
+          <div class="bewertung-item">
+            <div class="bew-header">
+              <div class="bew-avatar">TH</div>
+              <div>
+                <div class="bew-name">Thomas H., Automotive GmbH</div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <div class="bew-date">März 2026</div>
+            </div>
+            <div class="bew-text">Sehr zuverlässiger Partner. Die Spritzgussformen wurden präzise gefertigt, die Serienfertigung lief reibungslos. Lieferung pünktlich, Qualität top. Sehr empfehlenswert!</div>
+          </div>
+          <div class="bewertung-item">
+            <div class="bew-header">
+              <div class="bew-avatar">SK</div>
+              <div>
+                <div class="bew-name">Sandra K., MedTech Solutions</div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <div class="bew-date">Jan 2026</div>
+            </div>
+            <div class="bew-text">Professionelle Abwicklung über Unitbay Chain – Formenbau und Spritzguss aus einer Hand. Unitbay Protect hat uns Sicherheit gegeben. Gerne wieder!</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- PROFIL VOLLSTÄNDIGKEIT -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="card-title">Profil-Vollständigkeit</div>
+          <span style="font-size:13px;font-weight:600;color:var(--accent);">72%</span>
+        </div>
+        <div class="card-body" style="padding-top:12px;">
+          <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          <div class="checklist" style="margin-top:14px;">
+            <div class="check-item"><div class="check-icon ci-done">✓</div><div class="check-text done">Grunddaten ausgefüllt</div></div>
+            <div class="check-item"><div class="check-icon ci-done">✓</div><div class="check-text done">Fertigungsleistungen eingetragen</div></div>
+            <div class="check-item"><div class="check-icon ci-done">✓</div><div class="check-text done">Standard-Verifizierung abgeschlossen</div></div>
+            <div class="check-item"><div class="check-icon ci-done">✓</div><div class="check-text done">Video hochgeladen</div></div>
+            <div class="check-item"><div class="check-icon ci-todo">○</div><div class="check-text">Fotos der Maschinen ergänzen</div></div>
+            <div class="check-item"><div class="check-icon ci-todo">○</div><div class="check-text">Premium-Verifizierung upgraden</div></div>
+            <div class="check-item"><div class="check-icon ci-todo">○</div><div class="check-text">Referenzprojekte hinzufügen</div></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:14px;justify-content:center;" onclick="openKI('Was kann ich tun um mein Profil zu vervollständigen?')">
+            KI-Assistent fragen ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- KONTAKT / ANFRAGE -->
+      <div class="contact-card fade-in" id="anfrage">
+        <div class="protect-badge">
+          <div class="pb-icon">🛡</div>
+          <div>
+            <div class="pb-title">Unitbay Protect aktiv</div>
+            <div class="pb-desc">Zahlung abgesichert – erst nach Lieferbestätigung</div>
+          </div>
+        </div>
+        <div class="contact-person">
+          <div class="contact-avatar">MM</div>
+          <div>
+            <div class="contact-name">Michael Müller</div>
+            <div class="contact-role">Geschäftsführer · Ansprechpartner</div>
+          </div>
+        </div>
+        <div class="contact-items">
+          <div class="contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.15 2.18 2 2 0 012.12 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l.91-.91a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="tel:+492311234567">+49 231 123 456-7</a>
+          </div>
+          <div class="contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@muellerkunststoff.de">info@muellerkunststoff.de</a>
+          </div>
+          <div class="contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Industriestr. 42, 44139 Dortmund
+          </div>
+        </div>
+        <div class="anfrage-form">
+          <input class="form-input" type="text" placeholder="Dein Name / Firma">
+          <input class="form-input" type="text" placeholder="Gewünschtes Produkt / Leistung">
+          <input class="form-input" type="number" placeholder="Benötigte Stückzahl">
+          <textarea class="form-input form-textarea" placeholder="Deine Anfrage / Spezifikation..."></textarea>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;">
+            <input type="checkbox" checked style="accent-color:var(--accent3);">
+            Anfrage mit Unitbay Protect absichern
+          </label>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;">
+            Anfrage senden
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openKI('Hilf mir eine professionelle Anfrage für Spritzgussteile zu formulieren')">
+            KI hilft mir beim Formulieren ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- UNITBAY CHAIN -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="card-title">⛓ Unitbay Chain</div>
+        </div>
+        <div class="card-body" style="font-size:13px;color:var(--muted);line-height:1.7;">
+          Dieser Hersteller bietet <strong style="color:var(--text);">Formenbau + Spritzguss</strong> aus einer Hand. Du brauchst keine separate Form-Suche.
+          <div style="margin-top:12px;padding:10px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);font-size:12px;">
+            <div style="font-weight:500;color:var(--text);margin-bottom:6px;">Komplette Kette möglich:</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="color:var(--accent3);">✓ Formenbau (intern)</div>
+              <div style="color:var(--accent3);">✓ Spritzguss Serienfertigung</div>
+              <div style="color:var(--muted);">+ Oberflächenbehandlung (Partner)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- KI ASSISTENT PANEL -->
+<div class="ki-panel collapsed" id="ki-panel">
+  <div class="ki-header" onclick="toggleKI()">
+    <div class="ki-avatar">
+      <div class="ki-avatar-pulse"></div>
+      <div class="ki-avatar-pulse ki-avatar-pulse2"></div>
+      <div class="ki-avatar-core">
+        <svg viewBox="0 0 40 40" width="20" height="20">
+          <path d="M5 34 L5 6 L16 6" fill="none" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 6 L35 34 L24 34" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="#1e293b">UB</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="ki-title">Unitbay KI-Assistent</div>
+      <div class="ki-subtitle">Ich helfe dir dein Profil zu optimieren</div>
+    </div>
+    <div class="ki-close" onclick="event.stopPropagation();closeKI()">✕</div>
+  </div>
+  <div class="ki-messages" id="ki-messages">
+    <div class="ki-msg bot">Hallo! Ich bin dein Unitbay KI-Assistent. Ich helfe dir dabei, dein Profil perfekt aufzustellen – damit Einkäufer dich leicht finden. Was möchtest du tun?</div>
+  </div>
+  <div class="ki-suggestions" id="ki-suggestions">
+    <button class="ki-sug" onclick="kiSend('Wie kann ich mein Profil verbessern?')">Profil verbessern</button>
+    <button class="ki-sug" onclick="kiSend('Neue Leistung hinzufügen')">+ Neue Leistung</button>
+    <button class="ki-sug" onclick="kiSend('Welche Kategorien passen zu mir?')">Kategorien</button>
+    <button class="ki-sug" onclick="kiSend('Was bringt die Premium-Verifizierung?')">Verifizierung</button>
+  </div>
+  <div class="ki-input-row">
+    <textarea class="ki-input" id="ki-input" placeholder="Frage stellen oder Leistung beschreiben..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();kiSend()}"></textarea>
+    <button class="ki-send" onclick="kiSend()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- KI TRIGGER BUTTON -->
+<button class="ki-trigger" id="ki-trigger" onclick="openKI()">
+  <div class="ki-trigger-ring"></div>
+  <div class="ki-trigger-inner"></div>
+  <div class="ki-trigger-core">
+    <svg viewBox="0 0 40 40" width="22" height="22">
+      <path d="M5 34 L5 6 L16 6" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 6 L35 34 L24 34" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="800" fill="white">UB</text>
+    </svg>
+  </div>
+  <div class="ki-trigger-pulse"></div>
+</button>
+
+<script>
+var kiOpen = false;
+var kiContext = '';
+
+const kiResponses = {
+  'profil': 'Dein Profil ist zu 72% vollständig. Ich empfehle: (1) Füge 3–5 Fotos deines Maschinenparks hinzu – das steigert die Anfragen um ~40%. (2) Ergänze Referenzprojekte. (3) Upgrade auf Premium-Verifizierung für mehr Vertrauen.',
+  'leistung': 'Super! Beschreibe einfach was du in Serienfertigung herstellst – ich ordne es automatisch in die richtige Kategorie ein und mache es für Einkäufer auffindbar. Was produzierst du?',
+  'kategorie': 'Basierend auf deinen Einträgen schlage ich vor: Bauteile aus Kunststoff → Spritzguss, Werkzeug-/Formenbau, CNC-Kunststoffbearbeitung. Passt das? Oder hast du noch andere Fertigungen?',
+  'verifizierung': 'Die Premium-Verifizierung (299€ einmalig) bringt: ✓ ISO-Zertifikate geprüft, ✓ Kapazitäten bestätigt, ✓ Priority Listing in Suchergebnissen, ✓ "Premium"-Badge im Profil. Das steigert die Sichtbarkeit deutlich.',
+  'anfrage': 'Ich helfe dir! Für eine professionelle Anfrage brauchst du: (1) Art der Teile, (2) Material & Toleranzen, (3) Stückzahl, (4) Deadline. Magst du mir die Details nennen?',
+  'foto': 'Gute Idee! Fotos erhöhen das Vertrauen erheblich. Lade am besten hoch: Maschinenpark, laufende Produktion, Fertigteile und Qualitätsprüfung. Max. 10MB pro Bild.',
+  'default': 'Verstanden! Ich analysiere das und helfe dir dabei. Kannst du mir mehr Details geben, damit ich die beste Lösung finden kann?'
+};
+
+function getKIResponse(msg) {
+  msg = msg.toLowerCase();
+  if (msg.includes('profil') || msg.includes('verbessern') || msg.includes('vollständig')) return kiResponses.profil;
+  if (msg.includes('leistung') || msg.includes('hinzufügen') || msg.includes('neu')) return kiResponses.leistung;
+  if (msg.includes('kategorie')) return kiResponses.kategorie;
+  if (msg.includes('verifizierung') || msg.includes('premium')) return kiResponses.verifizierung;
+  if (msg.includes('anfrage') || msg.includes('formulier')) return kiResponses.anfrage;
+  if (msg.includes('foto') || msg.includes('bild') || msg.includes('hochladen')) return kiResponses.foto;
+  return kiResponses.default;
+}
+
+function openKI(msg) {
+  kiContext = msg || '';
+  var panel = document.getElementById('ki-panel');
+  var trigger = document.getElementById('ki-trigger');
+  panel.classList.remove('collapsed');
+  trigger.classList.add('hidden');
+  kiOpen = true;
+  if (msg) {
+    setTimeout(() => {
+      document.getElementById('ki-input').value = msg;
+      kiSend(msg);
+    }, 400);
+  }
+}
+
+function closeKI() {
+  document.getElementById('ki-panel').classList.add('collapsed');
+  document.getElementById('ki-trigger').classList.remove('hidden');
+  kiOpen = false;
+}
+
+function toggleKI() {
+  if (kiOpen) closeKI(); else openKI();
+}
+
+function kiSend(msg) {
+  var input = document.getElementById('ki-input');
+  var text = msg || input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  var msgs = document.getElementById('ki-messages');
+
+  var userDiv = document.createElement('div');
+  userDiv.className = 'ki-msg user';
+  userDiv.textContent = text;
+  msgs.appendChild(userDiv);
+
+  var typing = document.createElement('div');
+  typing.className = 'ki-typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    var botDiv = document.createElement('div');
+    botDiv.className = 'ki-msg bot';
+    botDiv.textContent = getKIResponse(text);
+    msgs.appendChild(botDiv);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+
+function toggleLeistung(header) {
+  var item = header.closest('.leistung-item');
+  item.classList.toggle('open');
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleTheme() {
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+  document.getElementById('theme-btn').textContent = isDark ? '🌙 Dark' : '☀️ Hell';
+}
+</script>
+</body>
+</html>

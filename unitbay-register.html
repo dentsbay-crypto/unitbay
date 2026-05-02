@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitbay – Registrierung & Nutzerdatenbank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface2: #eef0f4;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent3: #16a34a;
+  --accent4: #ea580c;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+  --shadow2: 0 4px 24px rgba(0,0,0,0.1);
+  --nav-bg: rgba(247,248,250,0.97);
+}
+[data-theme="dark"] {
+  --bg: #13161e; --surface: #1c2030; --surface2: #242838;
+  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.13);
+  --accent: #60a5fa; --accent-light: #1e3a5f; --accent3: #4ade80; --accent4: #fb923c;
+  --text: #e8eaf0; --muted: #8892a4; --muted2: #6b7280;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3),0 4px 16px rgba(0,0,0,0.2);
+  --shadow2: 0 4px 24px rgba(0,0,0,0.4); --nav-bg: rgba(19,22,30,0.97);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo-text{font-size:18px;font-weight:700;letter-spacing:-0.5px;text-decoration:none;color:var(--text);}
+.logo-b{color:var(--accent);}
+.nav-tabs{display:flex;gap:0;}
+.nav-tab{padding:0 18px;height:56px;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.btn{padding:8px 18px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:none;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--muted);}
+.btn-ghost:hover{color:var(--text);border-color:var(--accent);}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-green{background:var(--accent3);color:#fff;}
+.btn-green:hover{opacity:0.88;}
+.theme-toggle{background:var(--surface2);border:1px solid var(--border2);color:var(--muted);padding:6px 12px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;}
+
+/* PAGE VIEWS */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ===== REGISTER PAGE ===== */
+.register-page{min-height:calc(100vh - 56px);display:grid;grid-template-columns:1fr 1fr;} 
+@media(max-width:900px){.register-page{grid-template-columns:1fr;}}
+
+.reg-left{background:linear-gradient(145deg,#1e1b4b 0%,#312e81 50%,#1e3a5f 100%);padding:48px 52px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+.reg-left::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M40 0L80 20L80 60L40 80L0 60L0 20Z'/%3E%3C/g%3E%3C/svg%3E") center/80px;}
+.reg-left-inner{position:relative;z-index:1;}
+.reg-logo{font-size:22px;font-weight:700;color:#fff;margin-bottom:36px;letter-spacing:-0.5px;}
+.reg-logo span{color:#93c5fd;}
+.reg-title{font-size:32px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:14px;letter-spacing:-0.5px;}
+.reg-sub{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:36px;}
+.reg-perks{display:flex;flex-direction:column;gap:14px;}
+.reg-perk{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.8);font-size:14px;}
+.reg-perk-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.reg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.1);}
+.reg-stat-val{font-size:20px;font-weight:700;color:#fff;font-family:'DM Mono',monospace;}
+.reg-stat-label{font-size:10px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px;}
+
+.reg-right{padding:48px 52px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;}
+@media(max-width:900px){.reg-left{display:none;}.reg-right{padding:32px 24px;}}
+.reg-form-wrap{max-width:400px;width:100%;}
+.reg-step-indicator{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:all 0.2s;}
+.step-dot.active{background:var(--accent);width:24px;border-radius:4px;}
+.step-dot.done{background:var(--accent3);}
+.step-label{font-size:11px;color:var(--muted);margin-left:4px;}
+.reg-form-title{font-size:22px;font-weight:700;margin-bottom:4px;letter-spacing:-0.3px;}
+.reg-form-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
+.form-group{margin-bottom:14px;}
+.form-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;}
+.form-input{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:all 0.15s;}
+.form-input:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(37,99,235,0.08);}
+.form-input.error{border-color:#ef4444;}
+.form-input.valid{border-color:var(--accent3);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-select{width:100%;background:var(--surface2);border:1.5px solid var(--border2);border-radius:8px;padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;cursor:pointer;transition:border-color 0.15s;}
+.form-select:focus{border-color:var(--accent);}
+.form-error{font-size:11px;color:#ef4444;margin-top:4px;display:none;}
+.form-error.show{display:block;}
+.form-hint{font-size:11px;color:var(--muted2);margin-top:3px;}
+.checkbox-row{display:flex;align-items:flex-start;gap:9px;cursor:pointer;margin-bottom:14px;}
+.checkbox-row input{accent-color:var(--accent);margin-top:2px;flex-shrink:0;}
+.checkbox-label{font-size:12px;color:var(--muted);line-height:1.5;}
+.checkbox-label a{color:var(--accent);text-decoration:none;}
+.checkbox-label a:hover{text-decoration:underline;}
+.submit-btn{width:100%;padding:12px;border-radius:8px;background:var(--accent);color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all 0.18s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.submit-btn:hover{opacity:0.9;transform:translateY(-1px);}
+.submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted2);font-size:12px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border2);}
+.login-link{text-align:center;font-size:13px;color:var(--muted);}
+.login-link a{color:var(--accent);text-decoration:none;font-weight:500;}
+.login-link a:hover{text-decoration:underline;}
+.type-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.type-card{border:2px solid var(--border2);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.15s;text-align:center;}
+.type-card:hover{border-color:var(--accent);background:var(--accent-light);}
+.type-card.selected{border-color:var(--accent);background:var(--accent-light);}
+.type-card-icon{font-size:24px;margin-bottom:6px;}
+.type-card-label{font-size:13px;font-weight:600;color:var(--text);}
+.type-card-desc{font-size:10px;color:var(--muted);margin-top:3px;}
+.pw-strength{height:3px;border-radius:2px;margin-top:6px;background:var(--border2);overflow:hidden;}
+.pw-bar{height:100%;border-radius:2px;width:0;transition:all 0.3s;}
+.pw-label{font-size:10px;margin-top:3px;color:var(--muted2);}
+
+/* ===== SUCCESS ===== */
+.success-view{min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+.success-card{background:var(--surface);border-radius:16px;padding:48px;text-align:center;max-width:440px;width:100%;box-shadow:var(--shadow2);border:1px solid var(--border);}
+.success-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#dcfce7,#bbf7d0);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px;}
+.success-title{font-size:22px;font-weight:700;margin-bottom:8px;color:var(--accent3);}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:24px;}
+.success-email{background:var(--accent-light);border:1px solid rgba(37,99,235,0.15);border-radius:8px;padding:10px 16px;font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:20px;}
+.success-steps{text-align:left;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.success-step{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);}
+.success-step-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* ===== ADMIN DB VIEW ===== */
+.admin-page{padding:24px 28px;}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+.admin-title{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.admin-title::before{content:'';width:4px;height:22px;background:var(--accent);border-radius:2px;}
+.db-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+@media(max-width:700px){.db-stats{grid-template-columns:1fr 1fr;}}
+.db-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;}
+.db-stat-val{font-size:22px;font-weight:700;font-family:'DM Mono',monospace;}
+.db-stat-val.blue{color:var(--accent);}
+.db-stat-val.green{color:var(--accent3);}
+.db-stat-val.orange{color:var(--accent4);}
+.db-stat-val.purple{color:#7c3aed;}
+.db-stat-label{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-top:2px;}
+.db-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.db-search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:8px 13px;}
+.db-search input{background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;width:100%;}
+.db-search input::placeholder{color:var(--muted2);}
+.filter-chip{padding:6px 12px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--muted);transition:all 0.15s;}
+.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.filter-chip:hover:not(.active){border-color:var(--accent);color:var(--accent);}
+.db-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.db-table{width:100%;border-collapse:collapse;}
+.db-table th{background:var(--surface2);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.db-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle;}
+.db-table tr:last-child td{border-bottom:none;}
+.db-table tr:hover td{background:var(--surface2);}
+.user-avatar{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+.user-row{display:flex;align-items:center;gap:10px;}
+.user-info{display:flex;flex-direction:column;}
+.user-name{font-weight:600;font-size:13px;}
+.user-email{font-size:11px;color:var(--muted);}
+.badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.badge-hersteller{background:rgba(37,99,235,0.1);color:var(--accent);}
+.badge-einkäufer{background:rgba(22,163,74,0.1);color:var(--accent3);}
+.badge-both{background:rgba(124,58,237,0.1);color:#7c3aed;}
+.badge-new{background:rgba(234,88,12,0.08);color:var(--accent4);}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;}
+.status-dot.verified{background:var(--accent3);}
+.status-dot.pending{background:var(--accent4);}
+.status-dot.unverified{background:var(--muted2);}
+.row-actions{display:flex;gap:6px;}
+.row-btn{padding:4px 10px;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);transition:all 0.12s;}
+.row-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light);}
+.row-btn.danger:hover{border-color:#ef4444;color:#ef4444;background:#fef2f2;}
+.empty-row{text-align:center;padding:48px 20px;color:var(--muted);}
+.empty-row .empty-icon{font-size:36px;margin-bottom:10px;}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);}
+.pag-btns{display:flex;gap:6px;}
+.pag-btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all 0.12s;}
+.pag-btn:hover{border-color:var(--accent);color:var(--accent);}
+.pag-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.export-bar{background:linear-gradient(90deg,rgba(37,99,235,0.06),rgba(22,163,74,0.06));border:1px solid rgba(37,99,235,0.12);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.export-bar-text{flex:1;font-size:13px;color:var(--text);}
+.export-bar-text span{color:var(--muted);font-size:11px;margin-left:6px;}
+.export-actions{display:flex;gap:8px;}
+.new-badge{background:var(--accent4);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;vertical-align:super;margin-left:3px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#1a1d23;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* LOADER */
+.loader{display:inline-flex;gap:4px;align-items:center;}
+.loader-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:ldot 0.8s ease-in-out infinite;}
+.loader-dot:nth-child(2){animation-delay:0.15s;}
+.loader-dot:nth-child(3){animation-delay:0.3s;}
+@keyframes ldot{0%,80%,100%{transform:scale(0.6);opacity:0.4;}40%{transform:scale(1);opacity:1;}}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeInUp 0.3s ease forwards;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:14px;max-width:520px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,0.2);transform:translateY(16px);transition:transform 0.2s;border:1px solid var(--border);}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-head{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:15px;font-weight:700;}
+.modal-close{background:var(--surface2);border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--border2);}
+.modal-body{padding:18px 22px;}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="unitbay-suche.html" class="logo-text">unit<span class="logo-b">bay</span></a>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showView('register', this)" id="tab-register">📝 Registrierung</div>
+    <div class="nav-tab" onclick="showView('admin', this)" id="tab-admin">🗄️ Nutzerdatenbank <span class="new-badge">LIVE</span></div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+    <a href="unitbay-suche.html" class="btn btn-ghost btn-sm">← Marktplatz</a>
+  </div>
+</nav>
+
+<!-- ===== REGISTER VIEW ===== -->
+<div class="view active" id="view-register">
+  <div class="register-page">
+
+    <!-- LEFT PANEL -->
+    <div class="reg-left">
+      <div class="reg-left-inner">
+        <div class="reg-logo">unit<span>bay</span></div>
+        <div class="reg-title">Europas B2B-Plattform für Fertigung</div>
+        <div class="reg-sub">Verbinde dich mit 4.200+ verifizierten Herstellern und Einkäufern aus Deutschland, Österreich und der Schweiz.</div>
+        <div class="reg-perks">
+          <div class="reg-perk"><div class="reg-perk-icon">🔍</div>Sofortzugang zu Herstellersuche & Maschinenmarkt</div>
+          <div class="reg-perk"><div class="reg-perk-icon">🛡</div>Unitbay Protect – Zahlungsabsicherung inklusive</div>
+          <div class="reg-perk"><div class="reg-perk-icon">⛓</div>KI-Fertigungsketten automatisch zusammenstellen</div>
+          <div class="reg-perk"><div class="reg-perk-icon">📊</div>Kapazitäten & Verfügbarkeit in Echtzeit</div>
+        </div>
+        <div class="reg-stats">
+          <div><div class="reg-stat-val">4.200+</div><div class="reg-stat-label">Hersteller</div></div>
+          <div><div class="reg-stat-val">98%</div><div class="reg-stat-label">Verifiziert</div></div>
+          <div><div class="reg-stat-val">Ø 4h</div><div class="reg-stat-label">Antwortzeit</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="reg-right">
+      <div class="reg-form-wrap">
+
+        <!-- STEP INDICATOR -->
+        <div class="reg-step-indicator">
+          <div class="step-dot active" id="dot-1"></div>
+          <div class="step-dot" id="dot-2"></div>
+          <div class="step-dot" id="dot-3"></div>
+          <span class="step-label" id="step-label">Schritt 1 von 3 – Kontotyp</span>
+        </div>
+
+        <!-- STEP 1: TYPE -->
+        <div id="step-1">
+          <div class="reg-form-title">Wie möchtest du Unitbay nutzen?</div>
+          <div class="reg-form-sub">Wähle deinen primären Kontotyp – du kannst beides später aktivieren.</div>
+          <div class="type-cards">
+            <div class="type-card" onclick="selectType('hersteller', this)" id="type-hersteller">
+              <div class="type-card-icon">🏭</div>
+              <div class="type-card-label">Hersteller</div>
+              <div class="type-card-desc">Ich biete Fertigungsleistungen an</div>
+            </div>
+            <div class="type-card" onclick="selectType('einkäufer', this)" id="type-einkäufer">
+              <div class="type-card-icon">🛒</div>
+              <div class="type-card-label">Einkäufer</div>
+              <div class="type-card-desc">Ich suche Fertigungspartner</div>
+            </div>
+            <div class="type-card" onclick="selectType('both', this)" id="type-both">
+              <div class="type-card-icon">🔄</div>
+              <div class="type-card-label">Beides</div>
+              <div class="type-card-desc">Hersteller & Einkäufer</div>
+            </div>
+            <div class="type-card" onclick="selectType('maschinen', this)" id="type-maschinen">
+              <div class="type-card-icon">⚙️</div>
+              <div class="type-card-label">Maschinenhändler</div>
+              <div class="type-card-desc">Ich verkaufe / vermiete Maschinen</div>
+            </div>
+          </div>
+          <div id="type-error" class="form-error" style="margin-bottom:12px;">Bitte wähle einen Kontotyp.</div>
+          <button class="submit-btn" onclick="goStep(2)">Weiter →</button>
+        </div>
+
+        <!-- STEP 2: PERSONAL -->
+        <div id="step-2" style="display:none;">
+          <div class="reg-form-title">Persönliche Daten</div>
+          <div class="reg-form-sub">Deine Daten werden nur verifizierten Nutzern angezeigt.</div>
+          <div class="form-row">
+            <div class="form-group">
+              <div class="form-label">Vorname *</div>
+              <input class="form-input" type="text" id="f-vorname" placeholder="Max" oninput="validateField(this)">
+              <div class="form-error" id="err-vorname">Bitte Vorname eingeben.</div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">Nachname *</div>
+              <input class="form-input" type="text" id="f-nachname" placeholder="Mustermann" oninput="validateField(this)">
+              <div class="form-error" id="err-nachname">Bitte Nachname eingeben.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Firma / Organisation *</div>
+            <input class="form-input" type="text" id="f-firma" placeholder="Muster GmbH" oninput="validateField(this)">
+            <div class="form-error" id="err-firma">Bitte Firma eingeben.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <div class="form-label">Branche</div>
+              <select class="form-select" id="f-branche">
+                <option value="">Bitte wählen ...</option>
+                <option>Automotive</option>
+                <option>Maschinenbau</option>
+                <option>Medizintechnik</option>
+                <option>Elektronik</option>
+                <option>Kunststoff</option>
+                <option>Metallverarbeitung</option>
+                <option>Luft- & Raumfahrt</option>
+                <option>Konsumgüter</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <div class="form-label">PLZ / Ort</div>
+              <input class="form-input" type="text" id="f-ort" placeholder="44139 Dortmund">
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Telefon</div>
+            <input class="form-input" type="tel" id="f-tel" placeholder="+49 231 1234567">
+            <div class="form-hint">Optional – für schnelleren Kontakt</div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="goStep(1)">← Zurück</button>
+            <button class="submit-btn" style="flex:2;" onclick="goStep(3)">Weiter →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: ACCOUNT -->
+        <div id="step-3" style="display:none;">
+          <div class="reg-form-title">Zugangsdaten</div>
+          <div class="reg-form-sub">Erstelle dein Konto – E-Mail wird zur Bestätigung benötigt.</div>
+          <div class="form-group">
+            <div class="form-label">E-Mail-Adresse *</div>
+            <input class="form-input" type="email" id="f-email" placeholder="max@firma.de" oninput="validateEmail(this)">
+            <div class="form-error" id="err-email">Bitte gültige E-Mail eingeben.</div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Passwort *
+              <span id="pw-label-text" class="pw-label"></span>
+            </div>
+            <input class="form-input" type="password" id="f-pw" placeholder="Mind. 8 Zeichen" oninput="checkPw(this)">
+            <div class="pw-strength"><div class="pw-bar" id="pw-bar"></div></div>
+            <div class="form-error" id="err-pw">Mind. 8 Zeichen, 1 Zahl.</div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Passwort wiederholen *</div>
+            <input class="form-input" type="password" id="f-pw2" placeholder="Passwort bestätigen" oninput="checkPw2(this)">
+            <div class="form-error" id="err-pw2">Passwörter stimmen nicht überein.</div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-agb">
+            <span class="checkbox-label">Ich akzeptiere die <a href="#">AGB</a> und <a href="#">Datenschutzerklärung</a> von Unitbay.*</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-newsletter" checked>
+            <span class="checkbox-label">Ich möchte Informationen zu neuen Herstellern, Maschinen und Angeboten erhalten. (Optional)</span>
+          </label>
+          <div id="err-agb" class="form-error">Bitte AGB akzeptieren.</div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="goStep(2)">← Zurück</button>
+            <button class="submit-btn" style="flex:2;" id="submit-btn" onclick="submitForm()">
+              <span id="submit-text">Konto erstellen ✓</span>
+            </button>
+          </div>
+          <div class="divider">oder</div>
+          <div class="login-link">Bereits registriert? <a href="#" onclick="showView('admin', document.getElementById('tab-admin'))">Zum Admin-Bereich →</a></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUCCESS VIEW ===== -->
+<div class="view" id="view-success">
+  <div class="success-view">
+    <div class="success-card fade-in">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Registrierung erfolgreich!</div>
+      <div class="success-sub">Dein Konto wurde erstellt. Wir haben eine Bestätigungsmail an folgende Adresse gesendet:</div>
+      <div class="success-email" id="success-email-display">–</div>
+      <div class="success-steps">
+        <div class="success-step"><div class="success-step-num">1</div>E-Mail bestätigen (Link gültig 24h)</div>
+        <div class="success-step"><div class="success-step-num">2</div>Profil vervollständigen mit KI-Assistent</div>
+        <div class="success-step"><div class="success-step-num">3</div>Verifizierung starten für mehr Anfragen</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showView('admin', document.getElementById('tab-admin'))">
+        Zur Nutzerdatenbank ansehen →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN DB VIEW ===== -->
+<div class="view" id="view-admin">
+  <div class="admin-page fade-in">
+
+    <div class="admin-header">
+      <div class="admin-title">Nutzerdatenbank</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="openModal('import-modal')">⬆ Import CSV</button>
+        <button class="btn btn-green btn-sm" onclick="exportData()">⬇ Export CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="showView('register', document.getElementById('tab-register'))">+ Neuer Nutzer</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="db-stats">
+      <div class="db-stat">
+        <div class="db-stat-val blue" id="stat-total">0</div>
+        <div class="db-stat-label">Gesamt Nutzer</div>
+      </div>
+      <div class="db-stat">
+        <div class="db-stat-val green" id="stat-verified">0</div>
+        <div class="db-stat-label">Verifiziert</div>
+      </div>
+      <div class="db-stat">
+        <div class="db-stat-val orange" id="stat-pending">0</div>
+        <div class="db-stat-label">Ausstehend</div>
+      </div>
+      <div class="db-stat">
+        <div class="db-stat-val purple" id="stat-today">0</div>
+        <div class="db-stat-label">Heute registriert</div>
+      </div>
+    </div>
+
+    <!-- EXPORT INFO BAR -->
+    <div class="export-bar">
+      <div class="export-bar-text">
+        Nutzerdaten werden lokal im Browser gespeichert (localStorage). 
+        <span>Für Produktionsbetrieb: Supabase / PostgreSQL anbinden →</span>
+      </div>
+      <div class="export-actions">
+        <button class="btn btn-sm btn-ghost" onclick="showDemo()">Demo-Daten laden</button>
+        <button class="btn btn-sm btn-ghost" onclick="clearAll()">Alle löschen</button>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="db-toolbar">
+      <div class="db-search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Name, E-Mail, Firma, Ort suchen ..." id="db-search-input" oninput="renderTable()">
+      </div>
+      <span class="filter-chip active" onclick="setFilter('all', this)">Alle</span>
+      <span class="filter-chip" onclick="setFilter('hersteller', this)">🏭 Hersteller</span>
+      <span class="filter-chip" onclick="setFilter('einkäufer', this)">🛒 Einkäufer</span>
+      <span class="filter-chip" onclick="setFilter('maschinen', this)">⚙️ Maschinenhändler</span>
+      <span class="filter-chip" onclick="setFilter('verified', this)">✓ Verifiziert</span>
+    </div>
+
+    <!-- TABLE -->
+    <div class="db-table-wrap">
+      <table class="db-table">
+        <thead>
+          <tr>
+            <th style="width:32px;"><input type="checkbox" onchange="selectAll(this)" style="accent-color:var(--accent)"></th>
+            <th onclick="sortBy('name')" style="cursor:pointer;">Nutzer ↕</th>
+            <th onclick="sortBy('type')" style="cursor:pointer;">Typ ↕</th>
+            <th>Branche</th>
+            <th>Ort</th>
+            <th onclick="sortBy('date')" style="cursor:pointer;">Registriert ↕</th>
+            <th>Status</th>
+            <th>Newsletter</th>
+            <th>Aktionen</th>
+          </tr>
+        </thead>
+        <tbody id="db-tbody">
+          <tr><td colspan="9" class="empty-row"><div class="empty-icon">👥</div><div>Noch keine Nutzer vorhanden.<br>Nutze das Registrierungsformular oder lade Demo-Daten.</div></td></tr>
+        </tbody>
+      </table>
+      <div class="pagination">
+        <span id="pag-info">0 Einträge</span>
+        <div class="pag-btns" id="pag-btns"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL: DETAIL -->
+<div class="modal-overlay" id="detail-modal" onclick="if(event.target===this)closeModal('detail-modal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="detail-modal-title">Nutzer Details</div>
+      <button class="modal-close" onclick="closeModal('detail-modal')">×</button>
+    </div>
+    <div class="modal-body" id="detail-modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('detail-modal')">Schließen</button>
+      <button class="btn btn-primary btn-sm" id="detail-verify-btn">✓ Verifizieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: IMPORT -->
+<div class="modal-overlay" id="import-modal" onclick="if(event.target===this)closeModal('import-modal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">CSV Importieren</div>
+      <button class="modal-close" onclick="closeModal('import-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="border:2px dashed var(--border2);border-radius:10px;padding:28px;text-align:center;color:var(--muted);cursor:pointer;margin-bottom:16px;" onclick="alert('Datei-Upload (Demo – in Produktion mit Supabase aktiv)')">
+        <div style="font-size:32px;margin-bottom:8px;">📂</div>
+        <div style="font-size:13px;">CSV-Datei hier ablegen oder klicken</div>
+        <div style="font-size:10px;color:var(--muted2);margin-top:4px;">Format: vorname, nachname, email, firma, typ, branche, ort</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;">Für den Produktionsbetrieb wird Supabase als Datenbank empfohlen. Alle imports werden dann direkt in die PostgreSQL-Datenbank geschrieben.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('import-modal')">Abbrechen</button>
+      <button class="btn btn-primary btn-sm">Importieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== THEME =====
+const th = localStorage.getItem('ub-theme') || 'light';
+if(th==='dark') document.documentElement.setAttribute('data-theme','dark');
+document.getElementById('theme-btn').textContent = th==='dark'?'☀️ Light':'🌙 Dark';
+function toggleTheme(){
+  const c=document.documentElement.getAttribute('data-theme');
+  const n=c==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  localStorage.setItem('ub-theme',n);
+  document.getElementById('theme-btn').textContent=n==='dark'?'☀️ Light':'🌙 Dark';
+}
+
+// ===== VIEWS =====
+function showView(id, tab) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(tab) tab.classList.add('active');
+  if(id==='admin') renderTable();
+}
+
+// ===== FORM STATE =====
+let currentStep = 1;
+let selectedType = '';
+const formData = {};
+
+function selectType(type, el) {
+  selectedType = type;
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function goStep(n) {
+  if(n===2) {
+    if(!selectedType){ document.getElementById('type-error').classList.add('show'); return; }
+    document.getElementById('type-error').classList.remove('show');
+  }
+  if(n===3) {
+    let ok = true;
+    ['vorname','nachname','firma'].forEach(f=>{
+      const el = document.getElementById('f-'+f);
+      if(!el.value.trim()){ el.classList.add('error'); document.getElementById('err-'+f).classList.add('show'); ok=false; }
+      else { el.classList.remove('error'); document.getElementById('err-'+f).classList.remove('show'); }
+    });
+    if(!ok) return;
+  }
+  document.getElementById('step-'+currentStep).style.display='none';
+  currentStep=n;
+  document.getElementById('step-'+n).style.display='block';
+  // update dots
+  for(let i=1;i<=3;i++){
+    const d=document.getElementById('dot-'+i);
+    if(i<n){d.className='step-dot done';}
+    else if(i===n){d.className='step-dot active';}
+    else{d.className='step-dot';}
+  }
+  document.getElementById('step-label').textContent=`Schritt ${n} von 3 – ${['Kontotyp','Persönliche Daten','Zugangsdaten'][n-1]}`;
+}
+
+function validateField(el){ if(el.value.trim()){el.classList.remove('error');el.classList.add('valid');} else {el.classList.remove('valid');} }
+function validateEmail(el){
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+  el.classList.toggle('valid',ok); el.classList.toggle('error',!ok&&el.value.length>2);
+  document.getElementById('err-email').classList.toggle('show',!ok&&el.value.length>2);
+}
+
+function checkPw(el){
+  const v=el.value; const bar=document.getElementById('pw-bar'); const lbl=document.getElementById('pw-label-text');
+  let s=0;
+  if(v.length>=8)s++; if(/[A-Z]/.test(v))s++; if(/[0-9]/.test(v))s++; if(/[^a-zA-Z0-9]/.test(v))s++;
+  const colors=['#ef4444','#f97316','#eab308','#22c55e'];
+  const labels=['Sehr schwach','Schwach','Mittel','Stark'];
+  bar.style.width=(s*25)+'%'; bar.style.background=colors[s-1]||'var(--border2)';
+  lbl.textContent=v.length>0?labels[s-1]:''; lbl.style.color=colors[s-1]||'';
+}
+function checkPw2(el){
+  const ok=el.value===document.getElementById('f-pw').value;
+  el.classList.toggle('valid',ok&&el.value.length>0); el.classList.toggle('error',!ok&&el.value.length>0);
+  document.getElementById('err-pw2').classList.toggle('show',!ok&&el.value.length>0);
+}
+
+function submitForm(){
+  const email=document.getElementById('f-email').value;
+  const pw=document.getElementById('f-pw').value;
+  const pw2=document.getElementById('f-pw2').value;
+  const agb=document.getElementById('chk-agb').checked;
+  let ok=true;
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('err-email').classList.add('show');ok=false;}
+  if(!pw||pw.length<8){document.getElementById('err-pw').classList.add('show');ok=false;}
+  if(pw!==pw2){document.getElementById('err-pw2').classList.add('show');ok=false;}
+  if(!agb){document.getElementById('err-agb').classList.add('show');ok=false;}
+  if(!ok) return;
+
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true;
+  document.getElementById('submit-text').innerHTML='<span class="loader"><span class="loader-dot"></span><span class="loader-dot"></span><span class="loader-dot"></span></span> Konto wird erstellt ...';
+
+  // SAVE TO DB
+  const user = {
+    id: Date.now(),
+    vorname: document.getElementById('f-vorname').value,
+    nachname: document.getElementById('f-nachname').value,
+    firma: document.getElementById('f-firma').value,
+    branche: document.getElementById('f-branche').value || '–',
+    ort: document.getElementById('f-ort').value || '–',
+    tel: document.getElementById('f-tel').value || '',
+    email: email,
+    typ: selectedType,
+    newsletter: document.getElementById('chk-newsletter').checked,
+    status: 'pending',
+    date: new Date().toISOString()
+  };
+  saveUser(user);
+
+  setTimeout(()=>{
+    document.getElementById('success-email-display').textContent = email;
+    showView('success', null);
+    document.getElementById('tab-register').classList.add('active');
+    document.getElementById('tab-admin').classList.remove('active');
+    showToast('✓ Registrierung gespeichert!');
+  }, 1200);
+}
+
+// ===== LOCAL DB =====
+function getUsers(){ try{return JSON.parse(localStorage.getItem('ub-users')||'[]');}catch{return[];} }
+function saveUser(u){ const arr=getUsers(); arr.unshift(u); localStorage.setItem('ub-users',JSON.stringify(arr)); }
+function deleteUser(id){ const arr=getUsers().filter(u=>u.id!==id); localStorage.setItem('ub-users',JSON.stringify(arr)); renderTable(); showToast('Nutzer gelöscht'); }
+function verifyUser(id){ const arr=getUsers(); const u=arr.find(u=>u.id===id); if(u){u.status='verified'; localStorage.setItem('ub-users',JSON.stringify(arr)); renderTable(); showToast('✓ Nutzer verifiziert');} }
+function clearAll(){ if(confirm('Alle Nutzer löschen?')){localStorage.removeItem('ub-users'); renderTable(); showToast('Datenbank geleert');} }
+
+// ===== FILTER & SORT =====
+let activeFilter = 'all';
+let sortField = 'date'; let sortDir = -1;
+function setFilter(f, el){ activeFilter=f; document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active')); el.classList.add('active'); renderTable(); }
+function sortBy(f){ if(sortField===f)sortDir*=-1; else{sortField=f;sortDir=-1;} renderTable(); }
+
+// ===== RENDER TABLE =====
+let currentPage = 1; const perPage = 10;
+function renderTable(){
+  let users = getUsers();
+  const q = (document.getElementById('db-search-input')||{}).value?.toLowerCase()||'';
+  if(q) users=users.filter(u=>`${u.vorname} ${u.nachname} ${u.email} ${u.firma} ${u.ort}`.toLowerCase().includes(q));
+  if(activeFilter==='verified') users=users.filter(u=>u.status==='verified');
+  else if(activeFilter!=='all') users=users.filter(u=>u.typ===activeFilter);
+  users.sort((a,b)=>{
+    if(sortField==='name') return sortDir*(a.nachname||'').localeCompare(b.nachname||'');
+    if(sortField==='type') return sortDir*(a.typ||'').localeCompare(b.typ||'');
+    if(sortField==='date') return sortDir*(new Date(b.date)-new Date(a.date))*-1;
+    return 0;
+  });
+  // Stats
+  const all=getUsers();
+  document.getElementById('stat-total').textContent=all.length;
+  document.getElementById('stat-verified').textContent=all.filter(u=>u.status==='verified').length;
+  document.getElementById('stat-pending').textContent=all.filter(u=>u.status==='pending').length;
+  const today=new Date().toDateString();
+  document.getElementById('stat-today').textContent=all.filter(u=>new Date(u.date).toDateString()===today).length;
+  // Pagination
+  const total=users.length; const pages=Math.ceil(total/perPage)||1;
+  if(currentPage>pages) currentPage=1;
+  const start=(currentPage-1)*perPage; const slice=users.slice(start,start+perPage);
+  const tbody=document.getElementById('db-tbody');
+  document.getElementById('pag-info').textContent=`${total} Einträge`;
+  // Pag buttons
+  const pb=document.getElementById('pag-btns'); pb.innerHTML='';
+  for(let i=1;i<=pages;i++){
+    const b=document.createElement('button');
+    b.className='pag-btn'+(i===currentPage?' active':'');
+    b.textContent=i; b.onclick=(()=>{const p=i;return()=>{currentPage=p;renderTable();};})();
+    pb.appendChild(b);
+  }
+  if(!slice.length){
+    tbody.innerHTML=`<tr><td colspan="9" class="empty-row"><div class="empty-icon">👥</div><div>Keine Nutzer gefunden.<br>Nutze das Registrierungsformular oder lade Demo-Daten.</div></td></tr>`;
+    return;
+  }
+  const typeLabel={hersteller:'🏭 Hersteller',einkäufer:'🛒 Einkäufer',both:'🔄 Beides',maschinen:'⚙️ Händler'};
+  const typeClass={hersteller:'badge-hersteller',einkäufer:'badge-einkäufer',both:'badge-both',maschinen:'badge-hersteller'};
+  const colors=['#2563eb','#16a34a','#ea580c','#7c3aed','#0ea5e9','#dc2626','#0891b2'];
+  tbody.innerHTML = slice.map((u,i)=>{
+    const initials=((u.vorname||'?')[0]+(u.nachname||'?')[0]).toUpperCase();
+    const col=colors[u.id%colors.length];
+    const dateStr=new Date(u.date).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'});
+    const isNew=new Date()-new Date(u.date)<24*60*60*1000;
+    return `<tr>
+      <td><input type="checkbox" style="accent-color:var(--accent)"></td>
+      <td><div class="user-row">
+        <div class="user-avatar" style="background:${col}">${initials}</div>
+        <div class="user-info">
+          <div class="user-name">${u.vorname} ${u.nachname} ${isNew?'<span class="new-badge">NEU</span>':''}</div>
+          <div class="user-email">${u.email}</div>
+        </div>
+      </div></td>
+      <td><span class="badge ${typeClass[u.typ]||'badge-hersteller'}">${typeLabel[u.typ]||u.typ}</span></td>
+      <td style="color:var(--muted)">${u.branche}</td>
+      <td style="color:var(--muted)">${u.ort}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)">${dateStr}</td>
+      <td><span class="status-dot ${u.status}"></span>${u.status==='verified'?'Verifiziert':u.status==='pending'?'Ausstehend':'Nicht verifiziert'}</td>
+      <td>${u.newsletter?'<span style="color:var(--accent3)">✓</span>':'<span style="color:var(--muted2)">–</span>'}</td>
+      <td><div class="row-actions">
+        <button class="row-btn" onclick="showDetail(${u.id})">Details</button>
+        ${u.status!=='verified'?`<button class="row-btn" onclick="verifyUser(${u.id});event.stopPropagation()">✓</button>`:''}
+        <button class="row-btn danger" onclick="deleteUser(${u.id});event.stopPropagation()">✕</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function selectAll(cb){ document.querySelectorAll('#db-tbody input[type=checkbox]').forEach(c=>c.checked=cb.checked); }
+
+function showDetail(id){
+  const u=getUsers().find(u=>u.id===id); if(!u) return;
+  const typeLabel={hersteller:'🏭 Hersteller',einkäufer:'🛒 Einkäufer',both:'🔄 Beides',maschinen:'⚙️ Händler'};
+  document.getElementById('detail-modal-title').textContent=`${u.vorname} ${u.nachname}`;
+  document.getElementById('detail-modal-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">E-Mail</div><div style="font-weight:500;margin-top:3px;">${u.email}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Firma</div><div style="font-weight:500;margin-top:3px;">${u.firma}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Typ</div><div style="font-weight:500;margin-top:3px;">${typeLabel[u.typ]||u.typ}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Branche</div><div style="font-weight:500;margin-top:3px;">${u.branche}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Ort</div><div style="font-weight:500;margin-top:3px;">${u.ort}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Telefon</div><div style="font-weight:500;margin-top:3px;">${u.tel||'–'}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Registriert</div><div style="font-weight:500;margin-top:3px;">${new Date(u.date).toLocaleString('de-DE')}</div></div>
+      <div style="background:var(--surface2);padding:10px 12px;border-radius:8px;"><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);">Newsletter</div><div style="font-weight:500;margin-top:3px;">${u.newsletter?'✓ Ja':'Nein'}</div></div>
+    </div>
+  `;
+  document.getElementById('detail-verify-btn').onclick=()=>{verifyUser(id);closeModal('detail-modal');};
+  document.getElementById('detail-verify-btn').style.display=u.status==='verified'?'none':'';
+  openModal('detail-modal');
+}
+
+// ===== EXPORT =====
+function exportData(){
+  const users=getUsers();
+  if(!users.length){showToast('Keine Daten zum Exportieren');return;}
+  const headers=['ID','Vorname','Nachname','E-Mail','Firma','Typ','Branche','Ort','Telefon','Status','Newsletter','Registriert'];
+  const rows=users.map(u=>[u.id,u.vorname,u.nachname,u.email,u.firma,u.typ,u.branche,u.ort,u.tel||'',u.status,u.newsletter?'Ja':'Nein',new Date(u.date).toLocaleString('de-DE')]);
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='unitbay-nutzer-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); showToast('CSV exportiert ✓');
+}
+
+// ===== DEMO DATA =====
+function showDemo(){
+  const demo=[
+    {id:1001,vorname:'Thomas',nachname:'Huber',email:'t.huber@automotive-gmbh.de',firma:'Automotive GmbH',branche:'Automotive',ort:'München, Bayern',tel:'+49 89 1234567',typ:'einkäufer',newsletter:true,status:'verified',date:new Date(Date.now()-86400000*2).toISOString()},
+    {id:1002,vorname:'Michael',nachname:'Müller',email:'m.mueller@kunststofftechnik.de',firma:'Kunststofftechnik Müller GmbH',branche:'Kunststoff',ort:'Dortmund, NRW',tel:'+49 231 9876543',typ:'hersteller',newsletter:true,status:'verified',date:new Date(Date.now()-86400000*5).toISOString()},
+    {id:1003,vorname:'Sarah',nachname:'König',email:'s.koenig@metalltec.de',firma:'MetallTec König',branche:'Metallverarbeitung',ort:'Stuttgart, BW',tel:'',typ:'hersteller',newsletter:false,status:'pending',date:new Date(Date.now()-3600000*3).toISOString()},
+    {id:1004,vorname:'Andreas',nachname:'Fischer',email:'a.fischer@fischer-werkzeug.de',firma:'Fischer Werkzeugbau',branche:'Maschinenbau',ort:'Nürnberg, Bayern',tel:'+49 911 555666',typ:'both',newsletter:true,status:'verified',date:new Date(Date.now()-86400000*10).toISOString()},
+    {id:1005,vorname:'Julia',nachname:'Weber',email:'j.weber@medtec-solutions.de',firma:'MedTec Solutions GmbH',branche:'Medizintechnik',ort:'Hamburg',tel:'+49 40 7654321',typ:'einkäufer',newsletter:true,status:'verified',date:new Date(Date.now()-86400000*7).toISOString()},
+    {id:1006,vorname:'Klaus',nachname:'Bauer',email:'k.bauer@bauer-maschinen.de',firma:'Bauer Maschinen GmbH',branche:'Maschinenbau',ort:'Leipzig, Sachsen',tel:'',typ:'maschinen',newsletter:false,status:'pending',date:new Date(Date.now()-3600000*1).toISOString()},
+    {id:1007,vorname:'Anna',nachname:'Schreiber',email:'a.schreiber@elektronik-hessen.de',firma:'Elektronik Hessen AG',branche:'Elektronik',ort:'Frankfurt, Hessen',tel:'+49 69 1122334',typ:'einkäufer',newsletter:true,status:'verified',date:new Date(Date.now()-86400000*14).toISOString()},
+    {id:1008,vorname:'Peter',nachname:'Zimmermann',email:'p.zimmer@aerospace-de.com',firma:'AeroSpace DE GmbH',branche:'Luft- & Raumfahrt',ort:'Bremen',tel:'+49 421 9988776',typ:'both',newsletter:true,status:'pending',date:new Date().toISOString()},
+  ];
+  localStorage.setItem('ub-users', JSON.stringify(demo));
+  renderTable(); showToast('8 Demo-Nutzer geladen ✓');
+}
+
+// ===== MODAL =====
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+
+// ===== TOAST =====
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>{m.classList.remove('open'); document.body.style.overflow='';} ); });
+
+// Init
+renderTable();
+</script>
+</body>
+</html>

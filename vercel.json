@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "name": "unitbay",
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/impressum", "dest": "/unitbay-impressum.html" },
+    { "src": "/datenschutz", "dest": "/unitbay-impressum.html" },
+    { "src": "/suche", "dest": "/unitbay-suche.html" },
+    { "src": "/maschinen", "dest": "/unitbay-machines.html" },
+    { "src": "/registrieren", "dest": "/unitbay-register.html" },
+    { "src": "/admin", "dest": "/unitbay-admin.html" },
+    { "handle": "filesystem" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" }
+      ]
+    }
+  ]
+}

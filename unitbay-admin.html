@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitbay – Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface2: #eef0f4;
+  --surface3: #e4e7ed;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent2: #0ea5e9;
+  --accent3: #16a34a;
+  --accent4: #ea580c;
+  --accent5: #7c3aed;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06),0 4px 12px rgba(0,0,0,0.04);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.08),0 8px 24px rgba(0,0,0,0.06);
+  --sidebar-w: 220px;
+}
+[data-theme="dark"] {
+  --bg: #0f1117;
+  --surface: #1a1d2e;
+  --surface2: #222536;
+  --surface3: #2a2e42;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --accent2: #38bdf8;
+  --accent3: #4ade80;
+  --accent4: #fb923c;
+  --accent5: #a78bfa;
+  --text: #e8eaf0;
+  --muted: #8892a4;
+  --muted2: #6b7280;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3),0 4px 12px rgba(0,0,0,0.2);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.4),0 8px 24px rgba(0,0,0,0.3);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;font-size:14px;display:flex;min-height:100vh;}
+
+/* SIDEBAR NAV */
+.sidebar-nav {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  padding: 0;
+}
+
+.sidebar-logo {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 16px 20px 6px;
+  font-weight: 500;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.nav-item-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--accent4); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 600; }
+.nav-badge.green { background: var(--accent3); }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+.admin-user { display: flex; align-items: center; gap: 10px; }
+.admin-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0; }
+.admin-name { font-size: 13px; font-weight: 500; }
+.admin-role { font-size: 11px; color: var(--muted); }
+
+/* MAIN */
+.main-wrap { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* TOP BAR */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.topbar-title { font-size: 15px; font-weight: 600; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar-date { font-size: 12px; color: var(--muted); }
+
+.btn { padding: 7px 16px; border-radius: 6px; font-family: 'DM Sans',sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.18s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: none; }
+.btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--muted); }
+.btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { opacity: 0.9; }
+.btn-sm { padding: 5px 12px; font-size: 11px; }
+.theme-toggle { background: var(--surface2); border: 1px solid var(--border2); color: var(--muted); padding: 5px 10px; border-radius: 6px; font-size: 12px; font-family: 'DM Sans',sans-serif; cursor: pointer; }
+
+/* PAGE CONTENT */
+.page-content { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+
+/* STATS GRID */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-color, var(--accent));
+}
+.stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+.stat-value { font-size: 28px; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+.stat-change { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+.stat-up { color: var(--accent3); }
+.stat-down { color: var(--accent4); }
+.stat-icon { position: absolute; right: 16px; top: 16px; font-size: 24px; opacity: 0.15; }
+
+/* TWO COLUMN LAYOUT */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+.card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.card-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.card-body { padding: 18px; }
+
+/* KI REPORT */
+.report-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.report-item:last-child { border: none; }
+.report-item:hover { background: var(--surface2); margin: 0 -18px; padding: 12px 18px; border-radius: 6px; }
+
+.report-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.rd-new { background: var(--accent2); }
+.rd-warn { background: var(--accent4); }
+.rd-ok { background: var(--accent3); }
+.rd-info { background: var(--accent); }
+.rd-purple { background: var(--accent5); }
+
+.report-content { flex: 1; }
+.report-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.report-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.report-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.report-tag { font-size: 10px; padding: 2px 8px; border-radius: 3px; font-family: 'DM Mono', monospace; }
+.rt-new { background: rgba(14,165,233,0.1); color: var(--accent2); border: 1px solid rgba(14,165,233,0.2); }
+.rt-warn { background: rgba(234,88,12,0.1); color: var(--accent4); border: 1px solid rgba(234,88,12,0.2); }
+.rt-ok { background: rgba(22,163,74,0.1); color: var(--accent3); border: 1px solid rgba(22,163,74,0.2); }
+.rt-info { background: rgba(37,99,235,0.1); color: var(--accent); border: 1px solid rgba(37,99,235,0.2); }
+
+.report-count { margin-left: auto; font-size: 12px; font-weight: 600; background: var(--surface2); padding: 2px 10px; border-radius: 20px; color: var(--muted); }
+.report-action { margin-left: 8px; }
+
+/* CATEGORY TABLE */
+.cat-table { width: 100%; border-collapse: collapse; }
+.cat-table th { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); font-weight: 500; }
+.cat-table td { padding: 12px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+.cat-table tr:last-child td { border: none; }
+.cat-table tr:hover td { background: var(--surface2); }
+
+.cat-name { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.cat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.cat-status { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.cs-ok { background: rgba(22,163,74,0.1); color: var(--accent3); }
+.cs-review { background: rgba(234,88,12,0.1); color: var(--accent4); }
+.cs-new { background: rgba(14,165,233,0.1); color: var(--accent2); }
+.cs-merged { background: rgba(124,58,237,0.1); color: var(--accent5); }
+
+.progress-bar { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.progress-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+
+/* MINI CHART */
+.mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 48px; }
+.bar { background: var(--accent); border-radius: 2px 2px 0 0; flex: 1; transition: height 0.4s ease; opacity: 0.7; }
+.bar:hover { opacity: 1; }
+
+/* ACTIVITY FEED */
+.activity-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.activity-item:last-child { border: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 5px; flex-shrink: 0; }
+.activity-text { font-size: 13px; flex: 1; line-height: 1.5; }
+.activity-text strong { color: var(--text); }
+.activity-time { font-size: 11px; color: var(--muted2); flex-shrink: 0; margin-top: 2px; }
+
+/* VERIFY QUEUE */
+.verify-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.verify-item:last-child { border: none; }
+.verify-avatar { width: 36px; height: 36px; border-radius: 8px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.verify-name { font-size: 13px; font-weight: 500; }
+.verify-meta { font-size: 11px; color: var(--muted); }
+.verify-actions { display: flex; gap: 6px; margin-left: auto; }
+
+/* REVENUE CHART */
+.rev-bars { display: flex; align-items: flex-end; gap: 8px; height: 80px; margin-top: 12px; }
+.rev-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rev-bar { width: 100%; border-radius: 3px 3px 0 0; background: var(--accent); opacity: 0.8; transition: opacity 0.15s; cursor: pointer; }
+.rev-bar:hover { opacity: 1; }
+.rev-bar.accent2 { background: var(--accent2); }
+.rev-bar.accent3 { background: var(--accent3); }
+.rev-label { font-size: 10px; color: var(--muted); }
+
+/* SEARCH */
+.search-input { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; color: var(--text); font-family: 'DM Sans',sans-serif; font-size: 13px; outline: none; width: 200px; transition: border-color 0.18s; }
+.search-input:focus { border-color: var(--accent); width: 260px; }
+.search-input::placeholder { color: var(--muted2); }
+
+/* TABS */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); padding: 0 18px; }
+.tab { padding: 10px 14px; font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.18s; background: none; border-left: none; border-right: none; border-top: none; font-family: 'DM Sans',sans-serif; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+/* KI PULSE BADGE */
+.ki-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent3); background: rgba(22,163,74,0.08); border: 1px solid rgba(22,163,74,0.2); padding: 3px 10px; border-radius: 20px; }
+.ki-live-dot { width: 6px; height: 6px; background: var(--accent3); border-radius: 50%; animation: livepulse 1.5s infinite; }
+@keyframes livepulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+@media(max-width:900px) {
+  .sidebar-nav { display: none; }
+  .main-wrap { margin-left: 0; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav class="sidebar-nav">
+  <div class="sidebar-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" height="28">
+      <path d="M6 38 L6 6 L22 6" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 6 L54 38 L38 38" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="30" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#1e293b" letter-spacing="-0.5">UB</text>
+      <line x1="64" y1="8" x2="64" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="74" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#1e293b">unit</text>
+      <text x="122" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#2563eb">bay</text>
+    </svg>
+    <span style="font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-left:2px;">Admin</span>
+  </div>
+
+  <div class="sidebar-label">Übersicht</div>
+  <a class="nav-item active" href="#">
+    <span class="nav-item-icon">📊</span> Dashboard
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">🤖</span> KI-Report
+    <span class="nav-badge">7</span>
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">📋</span> Kategorien
+  </a>
+
+  <div class="sidebar-label">Verwaltung</div>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">🏭</span> Hersteller
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">✅</span> Verifizierung
+    <span class="nav-badge">12</span>
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">🛡</span> Protect
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">⛓</span> Chain
+  </a>
+
+  <div class="sidebar-label">Analyse</div>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">💰</span> Umsatz
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">📈</span> Wachstum
+  </a>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">🌍</span> Regionen
+  </a>
+
+  <div class="sidebar-label">System</div>
+  <a class="nav-item" href="#">
+    <span class="nav-item-icon">⚙️</span> Einstellungen
+  </a>
+  <a class="nav-item" href="unitbay-suche.html">
+    <span class="nav-item-icon">↗</span> Zur Plattform
+  </a>
+
+  <div class="sidebar-footer">
+    <div class="admin-user">
+      <div class="admin-avatar">AD</div>
+      <div>
+        <div class="admin-name">Admin</div>
+        <div class="admin-role">Unitbay GmbH</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN WRAP -->
+<div class="main-wrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title">Dashboard</div>
+    <div class="topbar-right">
+      <span class="ki-live"><span class="ki-live-dot"></span> KI aktiv</span>
+      <span class="topbar-date">Donnerstag, 01. Mai 2026 · 06:00 Uhr</span>
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+      <button class="btn btn-primary btn-sm">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Report exportieren
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-content">
+
+    <!-- STATS -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card" style="--card-color:#2563eb;">
+        <div class="stat-icon">🏭</div>
+        <div class="stat-label">Hersteller gesamt</div>
+        <div class="stat-value">4.218</div>
+        <div class="stat-change stat-up">↑ +43 diese Woche</div>
+      </div>
+      <div class="stat-card" style="--card-color:#16a34a;">
+        <div class="stat-icon">💰</div>
+        <div class="stat-label">Umsatz (Mai)</div>
+        <div class="stat-value">38.420 €</div>
+        <div class="stat-change stat-up">↑ +12% vs. Vormonat</div>
+      </div>
+      <div class="stat-card" style="--card-color:#0ea5e9;">
+        <div class="stat-icon">📬</div>
+        <div class="stat-label">Anfragen heute</div>
+        <div class="stat-value">284</div>
+        <div class="stat-change stat-up">↑ +18% vs. gestern</div>
+      </div>
+      <div class="stat-card" style="--card-color:#ea580c;">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Offen: Verifizierungen</div>
+        <div class="stat-value">12</div>
+        <div class="stat-change stat-down">↑ +5 seit gestern</div>
+      </div>
+    </div>
+
+    <!-- KI DAILY REPORT + ACTIVITY -->
+    <div class="two-col fade-in">
+
+      <!-- KI DAILY REPORT -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            🤖 KI Daily Report
+            <span class="ki-live" style="font-size:10px;"><span class="ki-live-dot"></span>01.05.2026</span>
+          </div>
+          <button class="btn btn-ghost btn-sm">Alle ansehen</button>
+        </div>
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('all',this)">Alle (23)</button>
+          <button class="tab" onclick="switchTab('warn',this)">Prüfen (7)</button>
+          <button class="tab" onclick="switchTab('new',this)">Neu (9)</button>
+          <button class="tab" onclick="switchTab('ok',this)">OK (7)</button>
+        </div>
+
+        <div id="tab-all" class="tab-content active" style="padding:0 18px;">
+          <div class="report-item">
+            <div class="report-dot rd-warn"></div>
+            <div class="report-content">
+              <div class="report-title">7 Einträge ohne klare Kategorie-Zuordnung</div>
+              <div class="report-desc">Hersteller beschreiben Leistungen die keiner bestehenden Kategorie zugeordnet werden konnten.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-warn">Manuelle Prüfung</span>
+                <span class="report-tag rt-warn">7 Einträge</span>
+              </div>
+            </div>
+            <div class="report-action"><button class="btn btn-ghost btn-sm" onclick="showReviewModal()">Prüfen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-new"></div>
+            <div class="report-content">
+              <div class="report-title">Neue Gruppierung: "Aludruckguss Automotive"</div>
+              <div class="report-desc">3 Hersteller beschreiben ähnliche Leistungen – KI schlägt neue Unterkategorie vor.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-new">Neue Kategorie</span>
+                <span class="report-tag rt-info">3 Hersteller</span>
+              </div>
+            </div>
+            <div class="report-action"><button class="btn btn-primary btn-sm">Erstellen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-new"></div>
+            <div class="report-content">
+              <div class="report-title">"Laserschneiden" +40% neue Anbieter diese Woche</div>
+              <div class="report-desc">Starkes Wachstum in dieser Kategorie – evtl. Featured Listing erhöhen.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-new">Trend ↑</span>
+                <span class="report-tag rt-info">+12 Anbieter</span>
+              </div>
+            </div>
+            <div class="report-action"><button class="btn btn-ghost btn-sm">Ansehen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-warn"></div>
+            <div class="report-content">
+              <div class="report-title">Kategorien "Stanzen" und "Biegen" zusammenführen?</div>
+              <div class="report-desc">KI stellt fest: 89% der Hersteller bieten beides gemeinsam an.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-warn">Optimierung</span>
+              </div>
+            </div>
+            <div class="report-action"><button class="btn btn-ghost btn-sm">Prüfen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-ok"></div>
+            <div class="report-content">
+              <div class="report-title">145 Einträge automatisch korrekt kategorisiert</div>
+              <div class="report-desc">Keine manuelle Intervention erforderlich.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-ok">Automatisch ✓</span>
+                <span class="report-tag rt-ok">145 Einträge</span>
+              </div>
+            </div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-new"></div>
+            <div class="report-content">
+              <div class="report-title">4 neue Fertigungsverfahren erkannt</div>
+              <div class="report-desc">"Elektroerosion", "Wasserstrahlschneiden" und 2 weitere noch nicht im System.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-new">Neu im System</span>
+                <span class="report-tag rt-warn">Prüfung nötig</span>
+              </div>
+            </div>
+            <div class="report-action"><button class="btn btn-primary btn-sm">Hinzufügen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-ok"></div>
+            <div class="report-content">
+              <div class="report-title">Spritzguss-Formenbau Verknüpfung funktioniert</div>
+              <div class="report-desc">⚠ Form-Hinweis wurde 28× korrekt ausgelöst. Kein Fehler.</div>
+              <div class="report-meta">
+                <span class="report-tag rt-ok">Chain ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-warn" class="tab-content" style="padding:0 18px;">
+          <div class="report-item">
+            <div class="report-dot rd-warn"></div>
+            <div class="report-content">
+              <div class="report-title">7 Einträge ohne klare Kategorie</div>
+              <div class="report-desc">Manuelle Zuordnung erforderlich.</div>
+              <div class="report-meta"><span class="report-tag rt-warn">Dringend</span></div>
+            </div>
+            <div class="report-action"><button class="btn btn-ghost btn-sm">Prüfen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-warn"></div>
+            <div class="report-content">
+              <div class="report-title">Kategorien-Zusammenführung prüfen</div>
+              <div class="report-desc">Stanzen & Biegen – evtl. zusammenlegen.</div>
+              <div class="report-meta"><span class="report-tag rt-warn">Optimierung</span></div>
+            </div>
+            <div class="report-action"><button class="btn btn-ghost btn-sm">Prüfen</button></div>
+          </div>
+        </div>
+
+        <div id="tab-new" class="tab-content" style="padding:0 18px;">
+          <div class="report-item">
+            <div class="report-dot rd-new"></div>
+            <div class="report-content">
+              <div class="report-title">Neue Gruppierung: "Aludruckguss Automotive"</div>
+              <div class="report-desc">3 Hersteller, KI schlägt Unterkategorie vor.</div>
+              <div class="report-meta"><span class="report-tag rt-new">Neue Kategorie</span></div>
+            </div>
+            <div class="report-action"><button class="btn btn-primary btn-sm">Erstellen</button></div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-new"></div>
+            <div class="report-content">
+              <div class="report-title">4 neue Fertigungsverfahren erkannt</div>
+              <div class="report-desc">Elektroerosion, Wasserstrahlschneiden u.a.</div>
+              <div class="report-meta"><span class="report-tag rt-new">Neu</span></div>
+            </div>
+            <div class="report-action"><button class="btn btn-primary btn-sm">Hinzufügen</button></div>
+          </div>
+        </div>
+
+        <div id="tab-ok" class="tab-content" style="padding:0 18px;">
+          <div class="report-item">
+            <div class="report-dot rd-ok"></div>
+            <div class="report-content">
+              <div class="report-title">145 Einträge automatisch kategorisiert</div>
+              <div class="report-meta"><span class="report-tag rt-ok">Automatisch ✓</span></div>
+            </div>
+          </div>
+          <div class="report-item">
+            <div class="report-dot rd-ok"></div>
+            <div class="report-content">
+              <div class="report-title">Spritzguss-Chain Verknüpfung korrekt</div>
+              <div class="report-meta"><span class="report-tag rt-ok">Chain ✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+
+        <!-- UMSATZ CHART -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💰 Umsatz nach Quelle</div>
+            <span style="font-size:11px;color:var(--muted);">Mai 2026</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+              <div style="text-align:center;">
+                <div style="font-size:18px;font-weight:600;color:var(--accent);">18.200€</div>
+                <div style="font-size:11px;color:var(--muted);">Verifizierungen</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:18px;font-weight:600;color:var(--accent2);">12.400€</div>
+                <div style="font-size:11px;color:var(--muted);">Protect-Gebühren</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:18px;font-weight:600;color:var(--accent3);">7.820€</div>
+                <div style="font-size:11px;color:var(--muted);">Featured Listings</div>
+              </div>
+            </div>
+            <div class="rev-bars">
+              <div class="rev-bar-wrap"><div class="rev-bar" style="height:65%;"></div><div class="rev-label">Mo</div></div>
+              <div class="rev-bar-wrap"><div class="rev-bar" style="height:80%;"></div><div class="rev-label">Di</div></div>
+              <div class="rev-bar-wrap"><div class="rev-bar" style="height:55%;"></div><div class="rev-label">Mi</div></div>
+              <div class="rev-bar-wrap"><div class="rev-bar" style="height:90%;"></div><div class="rev-label">Do</div></div>
+              <div class="rev-bar-wrap"><div class="rev-bar accent2" style="height:70%;"></div><div class="rev-label">Fr</div></div>
+              <div class="rev-bar-wrap"><div class="rev-bar accent3" style="height:45%;"></div><div class="rev-label">Sa</div></div>
+              <div class="rev-bar-wrap"><div class="rev-bar accent3" style="height:30%;"></div><div class="rev-label">So</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERIFIZIERUNGS-WARTESCHLANGE -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✅ Verifizierungs-Queue</div>
+            <span style="font-size:11px;color:var(--accent4);font-weight:500;">12 offen</span>
+          </div>
+          <div class="card-body" style="padding:12px 18px;">
+            <div class="verify-item">
+              <div class="verify-avatar">🏭</div>
+              <div>
+                <div class="verify-name">Metallbau Fischer GmbH</div>
+                <div class="verify-meta">Standard · Bochum · seit 2h</div>
+              </div>
+              <div class="verify-actions">
+                <button class="btn btn-primary btn-sm">✓</button>
+                <button class="btn btn-ghost btn-sm">✕</button>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-avatar">⚙️</div>
+              <div>
+                <div class="verify-name">CNC Technik Köln</div>
+                <div class="verify-meta">Premium · Köln · seit 4h</div>
+              </div>
+              <div class="verify-actions">
+                <button class="btn btn-primary btn-sm">✓</button>
+                <button class="btn btn-ghost btn-sm">✕</button>
+              </div>
+            </div>
+            <div class="verify-item">
+              <div class="verify-avatar">🔧</div>
+              <div>
+                <div class="verify-name">Formenbau Lüdenscheid</div>
+                <div class="verify-meta">Standard · Lüdenscheid · seit 6h</div>
+              </div>
+              <div class="verify-actions">
+                <button class="btn btn-primary btn-sm">✓</button>
+                <button class="btn btn-ghost btn-sm">✕</button>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:8px;">Alle 12 anzeigen</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KATEGORIEN-TABELLE + ACTIVITY -->
+    <div class="two-col fade-in">
+
+      <!-- KATEGORIEN -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Kategorien-Management</div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" class="search-input" placeholder="Kategorie suchen...">
+            <button class="btn btn-primary btn-sm">+ Neu</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="cat-table">
+            <thead>
+              <tr>
+                <th>Kategorie</th>
+                <th>Anbieter</th>
+                <th>Status</th>
+                <th>KI-Score</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="cat-name">🔵 Bauteile aus Kunststoff</div>
+                  <div class="cat-sub">Spritzguss · CNC · 3D-Druck</div>
+                </td>
+                <td><strong>284</strong></td>
+                <td><span class="cat-status cs-ok">✓ Aktiv</span></td>
+                <td>
+                  <div style="font-size:12px;color:var(--accent3);">98%</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:98%;background:var(--accent3);"></div></div>
+                </td>
+                <td><button class="btn btn-ghost btn-sm">Bearbeiten</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cat-name">🟡 Bauteile aus Metall</div>
+                  <div class="cat-sub">CNC · Drehen · Laserschneiden</div>
+                </td>
+                <td><strong>412</strong></td>
+                <td><span class="cat-status cs-ok">✓ Aktiv</span></td>
+                <td>
+                  <div style="font-size:12px;color:var(--accent3);">95%</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:95%;background:var(--accent3);"></div></div>
+                </td>
+                <td><button class="btn btn-ghost btn-sm">Bearbeiten</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cat-name">🟠 Stanzen & Biegen</div>
+                  <div class="cat-sub">KI schlägt Zusammenführung vor</div>
+                </td>
+                <td><strong>134</strong></td>
+                <td><span class="cat-status cs-review">⚠ Prüfen</span></td>
+                <td>
+                  <div style="font-size:12px;color:var(--accent4);">72%</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:72%;background:var(--accent4);"></div></div>
+                </td>
+                <td><button class="btn btn-ghost btn-sm">Prüfen</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cat-name">🆕 Aludruckguss Automotive</div>
+                  <div class="cat-sub">Von KI vorgeschlagen</div>
+                </td>
+                <td><strong>3</strong></td>
+                <td><span class="cat-status cs-new">🆕 Vorschlag</span></td>
+                <td>
+                  <div style="font-size:12px;color:var(--accent2);">88%</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:88%;background:var(--accent2);"></div></div>
+                </td>
+                <td><button class="btn btn-primary btn-sm">Erstellen</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cat-name">🟢 Werkzeug & Formenbau</div>
+                  <div class="cat-sub">Spritzgussformen · Stanzwerkzeuge</div>
+                </td>
+                <td><strong>89</strong></td>
+                <td><span class="cat-status cs-ok">✓ Aktiv</span></td>
+                <td>
+                  <div style="font-size:12px;color:var(--accent3);">91%</div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:91%;background:var(--accent3);"></div></div>
+                </td>
+                <td><button class="btn btn-ghost btn-sm">Bearbeiten</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AKTIVITÄTS-FEED -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚡ Live-Aktivität</div>
+          <span class="ki-live" style="font-size:10px;"><span class="ki-live-dot"></span>Live</span>
+        </div>
+        <div class="card-body" style="padding:12px 18px;">
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent3);"></div>
+            <div class="activity-text"><strong>Kunststofftechnik Müller</strong> hat Premium-Verifizierung abgeschlossen</div>
+            <div class="activity-time">vor 3 Min</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent);"></div>
+            <div class="activity-text">Neue Anfrage via <strong>Unitbay Protect</strong> – 12.000€ Auftragsvolumen</div>
+            <div class="activity-time">vor 8 Min</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent2);"></div>
+            <div class="activity-text"><strong>FormTech Essen</strong> hat neues Betriebsvideo hochgeladen</div>
+            <div class="activity-time">vor 14 Min</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent4);"></div>
+            <div class="activity-text">KI hat <strong>7 Einträge</strong> ohne Zuordnung gefunden – Prüfung erforderlich</div>
+            <div class="activity-time">vor 21 Min</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent3);"></div>
+            <div class="activity-text"><strong>3D Solutions Münster</strong> neu registriert</div>
+            <div class="activity-time">vor 35 Min</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent5);"></div>
+            <div class="activity-text"><strong>Unitbay Chain</strong> automatisch aktiviert – Formenbau + Spritzguss verknüpft</div>
+            <div class="activity-time">vor 42 Min</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent);"></div>
+            <div class="activity-text">Neue Featured-Buchung: <strong>Plastik & Technik Düsseldorf</strong> – 49€/Monat</div>
+            <div class="activity-time">vor 1h</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot" style="background:var(--accent3);"></div>
+            <div class="activity-text">KI-Report für <strong>01.05.2026</strong> automatisch generiert</div>
+            <div class="activity-time">06:00 Uhr</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showReviewModal() {
+  alert('Review-Modal: Hier würden die 7 nicht zugeordneten Einträge zur manuellen Prüfung angezeigt.');
+}
+
+function toggleTheme() {
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+  document.getElementById('theme-btn').textContent = isDark ? '🌙 Dark' : '☀️ Hell';
+}
+
+// Animate bars on load
+window.addEventListener('load', () => {
+  document.querySelectorAll('.rev-bar').forEach((bar, i) => {
+    var h = bar.style.height;
+    bar.style.height = '0';
+    setTimeout(() => { bar.style.transition = 'height 0.6s ease'; bar.style.height = h; }, 200 + i * 80);
+  });
+});
+</script>
+</body>
+</html>

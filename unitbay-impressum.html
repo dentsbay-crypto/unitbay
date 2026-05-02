@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unitbay – Impressum & Datenschutz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface2: #eef0f4;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent3: #16a34a;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --muted2: #9ca3af;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+  --nav-bg: rgba(247,248,250,0.97);
+}
+[data-theme="dark"] {
+  --bg:#13161e; --surface:#1c2030; --surface2:#242838;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --accent:#60a5fa; --accent-light:#1e3a5f; --accent3:#4ade80;
+  --text:#e8eaf0; --muted:#8892a4; --muted2:#6b7280;
+  --nav-bg:rgba(19,22,30,0.97);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;text-decoration:none;gap:8px;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.btn{padding:7px 16px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:none;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--muted);}
+.btn-ghost:hover{color:var(--text);border-color:var(--accent);}
+.theme-toggle{background:var(--surface2);border:1px solid var(--border2);color:var(--muted);padding:6px 12px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;}
+
+/* TABS */
+.tab-bar{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 28px;}
+.tab{padding:14px 20px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* CONTENT */
+.page{max-width:780px;margin:0 auto;padding:48px 28px 80px;}
+
+.doc-header{margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border);}
+.doc-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);color:var(--accent);border:1px solid rgba(37,99,235,0.15);border-radius:6px;padding:4px 12px;font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:14px;}
+.doc-title{font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:8px;}
+.doc-meta{font-size:12px;color:var(--muted2);font-family:'DM Mono',monospace;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.doc-meta-sep{width:3px;height:3px;border-radius:50%;background:var(--muted2);}
+
+/* SECTIONS */
+.doc-section{margin-bottom:36px;}
+.doc-section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.doc-section-title::before{content:'';width:3px;height:14px;background:var(--accent);border-radius:2px;display:inline-block;}
+
+.contact-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:16px;}
+.cc-row{display:grid;grid-template-columns:140px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.cc-row:last-child{border-bottom:none;}
+.cc-label{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;padding-top:2px;font-family:'DM Mono',monospace;}
+.cc-value{color:var(--text);word-break:break-all;}
+.cc-value a{color:var(--accent);text-decoration:none;}
+.cc-value a:hover{text-decoration:underline;}
+
+p{margin-bottom:12px;color:var(--muted);}
+p:last-child{margin-bottom:0;}
+strong{color:var(--text);}
+h3{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;margin-top:20px;}
+h3:first-child{margin-top:0;}
+ul,ol{padding-left:20px;color:var(--muted);margin-bottom:12px;}
+li{margin-bottom:4px;}
+a{color:var(--accent);}
+
+.info-box{background:var(--accent-light);border:1px solid rgba(37,99,235,0.15);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:flex-start;}
+.info-box-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.warn-box{background:#fefce8;border:1px solid rgba(234,179,8,0.25);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:13px;color:#713f12;display:flex;gap:12px;align-items:flex-start;}
+[data-theme="dark"] .warn-box{background:rgba(234,179,8,0.08);color:#fbbf24;border-color:rgba(234,179,8,0.2);}
+.green-box{background:rgba(22,163,74,0.07);border:1px solid rgba(22,163,74,0.15);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:13px;color:var(--muted);display:flex;gap:12px;}
+
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:600px){.rights-grid{grid-template-columns:1fr;}}
+.right-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;}
+.right-item-icon{font-size:18px;margin-bottom:6px;}
+.right-item-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.right-item-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:36px;}
+.toc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);margin-bottom:12px;font-family:'DM Mono',monospace;}
+.toc-links{display:flex;flex-direction:column;gap:6px;}
+.toc-link{font-size:13px;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:6px;}
+.toc-link:hover{text-decoration:underline;}
+.toc-link::before{content:'→';font-size:11px;opacity:0.6;}
+
+/* TABS CONTENT */
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* FOOTER */
+.doc-footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-size:12px;color:var(--muted2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+
+/* COOKIE BANNER */
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--surface);border-top:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 -4px 24px rgba(0,0,0,0.08);transform:translateY(100%);transition:transform 0.3s ease;}
+.cookie-banner.show{transform:translateY(0);}
+.cb-text{flex:1;font-size:12px;color:var(--muted);min-width:200px;line-height:1.5;}
+.cb-text a{color:var(--accent);}
+.cb-btns{display:flex;gap:8px;flex-shrink:0;}
+.cb-btn{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.cb-accept{background:var(--accent);color:#fff;}
+.cb-accept:hover{opacity:0.9;}
+.cb-decline{background:var(--surface2);border:1px solid var(--border2);color:var(--muted);}
+.cb-decline:hover{color:var(--text);}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.page{animation:fadeIn 0.3s ease;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" height="26">
+      <path d="M6 38 L6 6 L22 6" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 6 L54 38 L38 38" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="30" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#1e293b" letter-spacing="-0.5">UB</text>
+      <line x1="64" y1="8" x2="64" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="74" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#1e293b">unit</text>
+      <text x="122" y="28" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#2563eb">bay</text>
+    </svg>
+  </a>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 Dark</button>
+    <a href="index.html" class="btn btn-ghost">← Zurück</a>
+  </div>
+</nav>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <div class="tab active" onclick="showTab('impressum', this)">§ Impressum</div>
+  <div class="tab" onclick="showTab('datenschutz', this)">🔒 Datenschutzerklärung</div>
+  <div class="tab" onclick="showTab('cookies', this)">🍪 Cookie-Richtlinie</div>
+</div>
+
+<!-- ===== IMPRESSUM ===== -->
+<div class="tab-content active" id="tab-impressum">
+<div class="page">
+  <div class="doc-header">
+    <div class="doc-badge">§ 5 TMG</div>
+    <div class="doc-title">Impressum</div>
+    <div class="doc-meta">
+      <span>Angaben gemäß § 5 Telemediengesetz (TMG)</span>
+      <div class="doc-meta-sep"></div>
+      <span>Stand: Mai 2026</span>
+    </div>
+  </div>
+
+  <div class="doc-section" id="anbieter">
+    <div class="doc-section-title">Anbieter & Verantwortlicher</div>
+    <div class="contact-card">
+      <div class="cc-row">
+        <div class="cc-label">Name</div>
+        <div class="cc-value"><strong>K. Tegtmeyer</strong></div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label">Straße</div>
+        <div class="cc-value">Münstermannweg 9</div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label">PLZ / Ort</div>
+        <div class="cc-value">48153 Münster</div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label">Land</div>
+        <div class="cc-value">Deutschland</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="kontakt">
+    <div class="doc-section-title">Kontakt</div>
+    <div class="contact-card">
+      <div class="cc-row">
+        <div class="cc-label">E-Mail</div>
+        <div class="cc-value"><a href="mailto:dentsbay@gmail.com">dentsbay@gmail.com</a></div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label">Website</div>
+        <div class="cc-value"><a href="https://unitbay.de">www.unitbay.de</a></div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-icon">ℹ️</div>
+      <div>Eine Telefonnummer ist nach § 5 TMG zwar wünschenswert, aber bei Privatpersonen nicht zwingend erforderlich, sofern eine E-Mail-Adresse angegeben ist und Anfragen innerhalb angemessener Zeit beantwortet werden. Es wird empfohlen, eine Telefonnummer sobald möglich nachzutragen.</div>
+    </div>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Verantwortlich für den Inhalt</div>
+    <p>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:</p>
+    <div class="contact-card">
+      <div class="cc-row">
+        <div class="cc-label">Person</div>
+        <div class="cc-value"><strong>K. Tegtmeyer</strong></div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label">Anschrift</div>
+        <div class="cc-value">Münstermannweg 9, 48153 Münster</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Plattform-Status</div>
+    <div class="warn-box">
+      <div>⚠️</div>
+      <div><strong>Hinweis:</strong> Unitbay befindet sich derzeit in der Beta-Phase. Die Plattform ist noch nicht vollständig in Betrieb. Alle angezeigten Inhalte dienen Demonstrationszwecken. Eine kommerzielle Nutzung ist noch nicht freigegeben.</div>
+    </div>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Haftung für Inhalte</div>
+    <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht unter der Verpflichtung, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+    <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Haftung für Links</div>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+    <p>Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Urheberrecht</div>
+    <p>Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+    <p>Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis.</p>
+  </div>
+
+  <div class="doc-footer">
+    <span>Unitbay · K. Tegtmeyer · Münster</span>
+    <span>Stand: Mai 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- ===== DATENSCHUTZ ===== -->
+<div class="tab-content" id="tab-datenschutz">
+<div class="page">
+  <div class="doc-header">
+    <div class="doc-badge">DSGVO · Art. 13</div>
+    <div class="doc-title">Datenschutzerklärung</div>
+    <div class="doc-meta">
+      <span>Gemäß DSGVO, BDSG und TMG</span>
+      <div class="doc-meta-sep"></div>
+      <span>Stand: Mai 2026</span>
+      <div class="doc-meta-sep"></div>
+      <span>Version 1.0</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Inhaltsverzeichnis</div>
+    <div class="toc-links">
+      <a href="#ds-verantwortlicher" class="toc-link">1. Verantwortlicher</a>
+      <a href="#ds-grundsaetze" class="toc-link">2. Grundsätze der Datenverarbeitung</a>
+      <a href="#ds-erhobene" class="toc-link">3. Welche Daten wir erheben</a>
+      <a href="#ds-zweck" class="toc-link">4. Zweck der Verarbeitung</a>
+      <a href="#ds-speicherung" class="toc-link">5. Speicherung & Löschung</a>
+      <a href="#ds-weitergabe" class="toc-link">6. Weitergabe an Dritte</a>
+      <a href="#ds-rechte" class="toc-link">7. Ihre Rechte (DSGVO)</a>
+      <a href="#ds-localstorage" class="toc-link">8. localStorage & Cookies</a>
+      <a href="#ds-kontakt-formular" class="toc-link">9. Kontaktformular & Registrierung</a>
+      <a href="#ds-aenderungen" class="toc-link">10. Änderungen dieser Erklärung</a>
+    </div>
+  </div>
+
+  <div class="doc-section" id="ds-verantwortlicher">
+    <div class="doc-section-title">1. Verantwortlicher</div>
+    <p>Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) und anderer nationaler Datenschutzgesetze sowie sonstiger datenschutzrechtlicher Bestimmungen ist:</p>
+    <div class="contact-card">
+      <div class="cc-row"><div class="cc-label">Name</div><div class="cc-value"><strong>K. Tegtmeyer</strong></div></div>
+      <div class="cc-row"><div class="cc-label">Adresse</div><div class="cc-value">Münstermannweg 9, 48153 Münster, Deutschland</div></div>
+      <div class="cc-row"><div class="cc-label">E-Mail</div><div class="cc-value"><a href="mailto:dentsbay@gmail.com">dentsbay@gmail.com</a></div></div>
+      <div class="cc-row"><div class="cc-label">Website</div><div class="cc-value"><a href="https://unitbay.de">www.unitbay.de</a></div></div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="ds-grundsaetze">
+    <div class="doc-section-title">2. Grundsätze der Datenverarbeitung</div>
+    <p>Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung einer funktionsfähigen Website sowie unserer Inhalte und Leistungen erforderlich ist. Die Verarbeitung personenbezogener Daten erfolgt regelmäßig nur nach Einwilligung des Nutzers. Eine Ausnahme gilt in solchen Fällen, in denen eine vorherige Einholung einer Einwilligung aus tatsächlichen Gründen nicht möglich ist und die Verarbeitung der Daten durch gesetzliche Vorschriften gestattet ist.</p>
+    <p>Rechtsgrundlagen für die Verarbeitung:</p>
+    <ul>
+      <li><strong>Art. 6 Abs. 1 lit. a DSGVO</strong> – Einwilligung der betroffenen Person</li>
+      <li><strong>Art. 6 Abs. 1 lit. b DSGVO</strong> – Verarbeitung zur Vertragserfüllung</li>
+      <li><strong>Art. 6 Abs. 1 lit. c DSGVO</strong> – Verarbeitung zur Erfüllung rechtlicher Verpflichtungen</li>
+      <li><strong>Art. 6 Abs. 1 lit. f DSGVO</strong> – Verarbeitung aufgrund berechtigter Interessen</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="ds-erhobene">
+    <div class="doc-section-title">3. Welche Daten wir erheben</div>
+    <h3>3.1 Registrierungs- und Vormerkdaten</h3>
+    <p>Bei der Registrierung oder Vormerkliste erheben wir folgende Daten:</p>
+    <ul>
+      <li>Vor- und Nachname</li>
+      <li>E-Mail-Adresse (Pflichtfeld)</li>
+      <li>Firmenname</li>
+      <li>Branche (optional)</li>
+      <li>Ort / PLZ (optional)</li>
+      <li>Telefonnummer (optional)</li>
+      <li>Nutzertyp (Hersteller, Einkäufer, Maschinenhändler, Investor)</li>
+      <li>Einwilligung Newsletter (ja/nein)</li>
+      <li>Datum und Uhrzeit der Registrierung</li>
+    </ul>
+    <h3>3.2 Automatisch erhobene Daten</h3>
+    <p>Bei jedem Aufruf unserer Website werden durch den Browser des Nutzers automatisch folgende Daten übermittelt:</p>
+    <ul>
+      <li>IP-Adresse des anfragenden Rechners</li>
+      <li>Datum und Uhrzeit des Zugriffs</li>
+      <li>Browsertyp und Browserversion</li>
+      <li>Betriebssystem des Nutzers</li>
+      <li>Referrer-URL (die zuvor besuchte Seite)</li>
+    </ul>
+    <div class="info-box">
+      <div class="info-box-icon">ℹ️</div>
+      <div>Diese Daten sind technisch notwendig für die Auslieferung der Website und werden nicht mit anderen Datenquellen zusammengeführt.</div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="ds-zweck">
+    <div class="doc-section-title">4. Zweck der Verarbeitung</div>
+    <p>Wir verwenden Ihre Daten ausschließlich für folgende Zwecke:</p>
+    <ul>
+      <li>Bereitstellung und Betrieb der Unitbay-Plattform</li>
+      <li>Benachrichtigung über den Beta-Start (Vormerkliste)</li>
+      <li>Versand von Plattform-Updates und Neuigkeiten (nur mit Einwilligung)</li>
+      <li>Beantwortung von Anfragen und Kontaktaufnahmen</li>
+      <li>Verbesserung und Weiterentwicklung der Plattform</li>
+      <li>Investor-Kommunikation (nur für entsprechend angegebene Nutzer)</li>
+    </ul>
+  </div>
+
+  <div class="doc-section" id="ds-speicherung">
+    <div class="doc-section-title">5. Speicherung & Löschung</div>
+    <p>Derzeit werden Registrierungsdaten im <strong>localStorage des Browsers</strong> gespeichert. Das bedeutet: Die Daten verbleiben lokal auf dem Gerät des Nutzers und werden nicht an externe Server übertragen.</p>
+    <div class="green-box">
+      <div>✅</div>
+      <div>Für den Produktionsbetrieb wird eine DSGVO-konforme Datenbankinfrastruktur (Supabase, EU-Server Frankfurt) eingesetzt. Eine Datenschutz-Folgenabschätzung (DSFA) wird bei Bedarf durchgeführt.</div>
+    </div>
+    <p>Personenbezogene Daten werden gelöscht oder gesperrt, sobald der Zweck der Speicherung entfällt. Eine Speicherung kann darüber hinaus erfolgen, wenn dies durch den europäischen oder nationalen Gesetzgeber in unionsrechtlichen Verordnungen, Gesetzen oder sonstigen Vorschriften, denen der Verantwortliche unterliegt, vorgesehen wurde.</p>
+  </div>
+
+  <div class="doc-section" id="ds-weitergabe">
+    <div class="doc-section-title">6. Weitergabe an Dritte</div>
+    <p>Eine Übermittlung Ihrer persönlichen Daten an Dritte zu anderen als den im Folgenden aufgeführten Zwecken findet nicht statt.</p>
+    <p>Wir geben Ihre persönlichen Daten nur an Dritte weiter, wenn:</p>
+    <ul>
+      <li>Sie Ihre ausdrückliche Einwilligung dazu erteilt haben (Art. 6 Abs. 1 lit. a DSGVO)</li>
+      <li>die Weitergabe zur Abwicklung von Vertragsverhältnissen mit Ihnen erforderlich ist (Art. 6 Abs. 1 lit. b DSGVO)</li>
+      <li>eine gesetzliche Verpflichtung zur Weitergabe besteht (Art. 6 Abs. 1 lit. c DSGVO)</li>
+      <li>die Weitergabe zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist und kein Grund zur Annahme besteht, dass Sie ein überwiegendes schutzwürdiges Interesse an der Nichtweitergabe Ihrer Daten haben (Art. 6 Abs. 1 lit. f DSGVO)</li>
+    </ul>
+    <p><strong>Wir verkaufen Ihre Daten nicht.</strong> Wir geben keine Daten an Werbetreibende oder Datenhändler weiter.</p>
+  </div>
+
+  <div class="doc-section" id="ds-rechte">
+    <div class="doc-section-title">7. Ihre Rechte (DSGVO)</div>
+    <p>Sie haben als betroffene Person gemäß DSGVO folgende Rechte gegenüber uns:</p>
+    <div class="rights-grid">
+      <div class="right-item">
+        <div class="right-item-icon">📋</div>
+        <div class="right-item-title">Auskunft (Art. 15)</div>
+        <div class="right-item-desc">Sie können jederzeit Auskunft über die zu Ihrer Person gespeicherten Daten verlangen.</div>
+      </div>
+      <div class="right-item">
+        <div class="right-item-icon">✏️</div>
+        <div class="right-item-title">Berichtigung (Art. 16)</div>
+        <div class="right-item-desc">Sie haben das Recht auf Berichtigung unrichtiger oder unvollständiger Daten.</div>
+      </div>
+      <div class="right-item">
+        <div class="right-item-icon">🗑️</div>
+        <div class="right-item-title">Löschung (Art. 17)</div>
+        <div class="right-item-desc">Sie können die Löschung Ihrer Daten verlangen, sofern keine gesetzliche Aufbewahrungspflicht besteht.</div>
+      </div>
+      <div class="right-item">
+        <div class="right-item-icon">⏸️</div>
+        <div class="right-item-title">Einschränkung (Art. 18)</div>
+        <div class="right-item-desc">Sie können die Einschränkung der Verarbeitung Ihrer Daten verlangen.</div>
+      </div>
+      <div class="right-item">
+        <div class="right-item-icon">📤</div>
+        <div class="right-item-title">Datenübertragbarkeit (Art. 20)</div>
+        <div class="right-item-desc">Sie haben das Recht, Ihre Daten in einem gängigen Format zu erhalten.</div>
+      </div>
+      <div class="right-item">
+        <div class="right-item-icon">🚫</div>
+        <div class="right-item-title">Widerspruch (Art. 21)</div>
+        <div class="right-item-desc">Sie können der Verarbeitung Ihrer Daten jederzeit widersprechen.</div>
+      </div>
+    </div>
+    <p>Zur Wahrnehmung dieser Rechte wenden Sie sich bitte an: <a href="mailto:dentsbay@gmail.com">dentsbay@gmail.com</a></p>
+    <p>Zusätzlich haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Zuständig für Nordrhein-Westfalen und unser Standort Münster (NRW) ist:</p>
+    <div class="contact-card">
+      <div class="cc-row"><div class="cc-label">Behörde</div><div class="cc-value">Landesbeauftragte für Datenschutz und Informationsfreiheit NRW (LDI NRW)</div></div>
+      <div class="cc-row"><div class="cc-label">Adresse</div><div class="cc-value">Postfach 20 04 44, 40102 Düsseldorf</div></div>
+      <div class="cc-row"><div class="cc-label">Website</div><div class="cc-value"><a href="https://www.ldi.nrw.de" target="_blank">www.ldi.nrw.de</a></div></div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="ds-localstorage">
+    <div class="doc-section-title">8. localStorage & Cookies</div>
+    <h3>localStorage</h3>
+    <p>Diese Website verwendet <strong>localStorage</strong> – einen lokalen Browserspeicher – um folgende Einstellungen zu speichern:</p>
+    <ul>
+      <li><strong>ub-theme:</strong> Farbschema-Einstellung (Hell/Dunkel) – keine personenbezogenen Daten</li>
+      <li><strong>ub-registrations:</strong> Registrierungsdaten, die der Nutzer selbst eingegeben hat</li>
+      <li><strong>ub-users:</strong> Nutzerdaten der Datenbank (nur Demo-Phase, lokal)</li>
+      <li><strong>ub-cookie-consent:</strong> Ihre Cookie-Einwilligung</li>
+    </ul>
+    <p>localStorage-Daten werden <strong>nicht</strong> an Server übertragen und verbleiben ausschließlich auf Ihrem Endgerät. Sie können diese Daten jederzeit über die Browser-Einstellungen löschen.</p>
+    <h3>Cookies</h3>
+    <p>Derzeit setzt diese Website <strong>keine Tracking-Cookies</strong> und keine Cookies von Drittanbietern. Sollte sich dies ändern, wird diese Erklärung aktualisiert und Sie werden erneut um Einwilligung gebeten.</p>
+    <div class="green-box">
+      <div>✅</div>
+      <div>Keine Google Analytics, kein Facebook Pixel, keine Werbecookies. Unitbay respektiert Ihre Privatsphäre.</div>
+    </div>
+  </div>
+
+  <div class="doc-section" id="ds-kontakt-formular">
+    <div class="doc-section-title">9. Kontakt & Registrierung</div>
+    <h3>Vormerkliste / Registrierungsformular</h3>
+    <p>Wenn Sie sich auf der Vormerkliste eintragen, werden die von Ihnen eingegebenen Daten (Name, E-Mail, Firma, Typ) zum Zweck der Kontaktaufnahme vor dem Beta-Start gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).</p>
+    <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Senden Sie dazu eine E-Mail an <a href="mailto:dentsbay@gmail.com">dentsbay@gmail.com</a> mit dem Betreff „Widerruf Registrierung".</p>
+    <h3>Investor-Anfragen</h3>
+    <p>Daten, die über das Investor-Kontaktformular übermittelt werden, werden ausschließlich zur Beantwortung der Anfrage und für die Investor-Kommunikation verwendet. Eine Weitergabe an Dritte findet nicht statt.</p>
+  </div>
+
+  <div class="doc-section" id="ds-aenderungen">
+    <div class="doc-section-title">10. Änderungen dieser Erklärung</div>
+    <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen, z. B. bei der Einführung neuer Services. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.</p>
+    <p>Bei wesentlichen Änderungen werden registrierte Nutzer per E-Mail informiert.</p>
+  </div>
+
+  <div class="doc-footer">
+    <span>Unitbay · K. Tegtmeyer · Münster</span>
+    <span>Stand: Mai 2026 · DSGVO-konform</span>
+  </div>
+</div>
+</div>
+
+<!-- ===== COOKIES ===== -->
+<div class="tab-content" id="tab-cookies">
+<div class="page">
+  <div class="doc-header">
+    <div class="doc-badge">🍪 ePrivacy</div>
+    <div class="doc-title">Cookie-Richtlinie</div>
+    <div class="doc-meta">
+      <span>Gemäß ePrivacy-Richtlinie & DSGVO</span>
+      <div class="doc-meta-sep"></div>
+      <span>Stand: Mai 2026</span>
+    </div>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Was sind Cookies?</div>
+    <p>Cookies sind kleine Textdateien, die von einer Website auf Ihrem Computer oder mobilen Gerät gespeichert werden, wenn Sie die Website besuchen. Diese Website verwendet <strong>ausschließlich technisch notwendige</strong> Speichermechanismen (localStorage).</p>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Von uns verwendete Speicher</div>
+    <div class="contact-card">
+      <div class="cc-row" style="font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;">
+        <div class="cc-label">Name</div>
+        <div class="cc-value">Zweck · Laufzeit · Typ</div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label" style="font-family:'DM Mono',monospace;font-size:11px;">ub-theme</div>
+        <div class="cc-value" style="font-size:13px;">Farbschema-Präferenz (Hell/Dunkel) · Dauerhaft · Technisch notwendig</div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label" style="font-family:'DM Mono',monospace;font-size:11px;">ub-cookie-consent</div>
+        <div class="cc-value" style="font-size:13px;">Speichert Ihre Cookie-Einwilligung · 12 Monate · Technisch notwendig</div>
+      </div>
+      <div class="cc-row">
+        <div class="cc-label" style="font-family:'DM Mono',monospace;font-size:11px;">ub-registrations</div>
+        <div class="cc-value" style="font-size:13px;">Ihre eigenen eingegebenen Registrierungsdaten · Bis zur Löschung · Funktional</div>
+      </div>
+    </div>
+    <div class="green-box" style="margin-top:16px;">
+      <div>✅</div>
+      <div><strong>Keine Tracking-Cookies:</strong> Wir setzen keinerlei Cookies oder Tracker von Drittanbietern ein. Kein Google Analytics, kein Meta Pixel, keine Werbenetzwerke.</div>
+    </div>
+  </div>
+
+  <div class="doc-section">
+    <div class="doc-section-title">Cookies löschen / deaktivieren</div>
+    <p>Sie können localStorage-Daten in Ihrem Browser jederzeit löschen. Hier finden Sie die Anleitungen für gängige Browser:</p>
+    <ul>
+      <li><a href="https://support.google.com/chrome/answer/95647" target="_blank">Google Chrome</a></li>
+      <li><a href="https://support.mozilla.org/de/kb/cookies-und-website-daten-in-firefox-loschen" target="_blank">Mozilla Firefox</a></li>
+      <li><a href="https://support.apple.com/de-de/guide/safari/sfri11471/mac" target="_blank">Apple Safari</a></li>
+      <li><a href="https://support.microsoft.com/de-de/microsoft-edge/cookies-in-microsoft-edge-l%C3%B6schen-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank">Microsoft Edge</a></li>
+    </ul>
+  </div>
+
+  <div class="doc-footer">
+    <span>Unitbay · K. Tegtmeyer · Münster</span>
+    <span>Stand: Mai 2026</span>
+  </div>
+</div>
+</div>
+
+<!-- COOKIE BANNER (erscheint auf allen Seiten) -->
+<div class="cookie-banner" id="cookie-banner">
+  <div class="cb-text">
+    🍪 Diese Website verwendet technisch notwendige Speicher (localStorage) für Einstellungen und Ihre Registrierungsdaten. Keine Tracking-Cookies. Mehr in unserer <a href="unitbay-impressum.html">Datenschutzerklärung</a>.
+  </div>
+  <div class="cb-btns">
+    <button class="cb-btn cb-decline" onclick="setCookieConsent(false)">Ablehnen</button>
+    <button class="cb-btn cb-accept" onclick="setCookieConsent(true)">Verstanden ✓</button>
+  </div>
+</div>
+
+<script>
+// THEME
+const th = localStorage.getItem('ub-theme') || 'light';
+if(th==='dark') document.documentElement.setAttribute('data-theme','dark');
+document.getElementById('theme-btn').textContent = th==='dark'?'☀️ Light':'🌙 Dark';
+function toggleTheme(){
+  const c=document.documentElement.getAttribute('data-theme');
+  const n=c==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  localStorage.setItem('ub-theme',n);
+  document.getElementById('theme-btn').textContent=n==='dark'?'☀️ Light':'🌙 Dark';
+}
+
+// TABS
+function showTab(id, el) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// COOKIE CONSENT
+function setCookieConsent(accepted) {
+  localStorage.setItem('ub-cookie-consent', accepted ? 'accepted' : 'declined');
+  document.getElementById('cookie-banner').classList.remove('show');
+}
+// Show banner if not yet decided
+setTimeout(()=>{
+  if(!localStorage.getItem('ub-cookie-consent')) {
+    document.getElementById('cookie-banner').classList.add('show');
+  }
+}, 800);
+</script>
+</body>
+</html>
